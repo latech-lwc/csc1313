@@ -1,0 +1,19 @@
+---
+title: "07 High Level Data Structures"
+---
+
+## Overview
+
+This lesson looks at data structures, the various ways that data can be organized within a program. Four common high level structures are introduced: lists, stacks, queues, and trees.
+
+## Contents
+
+- [Introduction](./01 Introduction.qmd)
+
+- [Lists](./02 Lists.qmd)
+
+- [Stacks](./03 Stacks.qmd)
+
+- [Queues](./04 Queues.qmd)
+
+- [Trees](./05 Trees.qmd)

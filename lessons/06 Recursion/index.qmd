@@ -1,0 +1,17 @@
+---
+title: "06 Recursion"
+---
+
+## Overview
+
+In this lesson, we study recursion: solving a problem by breaking it into smaller versions of itself. We begin with the Towers of Hanoi puzzle, see how problems can be decomposed, and then use recursion to solve the puzzle elegantly.
+
+## Contents
+
+- [The Towers of Hanoi](./01 The Towers of Hanoi.qmd)
+
+- [Breaking Problems Down](./02 Breaking Problems Down.qmd)
+
+- [Recursion](./03 Recursion.qmd)
+
+- [The Towers of Hanoi Reloaded](./04 The Towers of Hanoi Reloaded.qmd)

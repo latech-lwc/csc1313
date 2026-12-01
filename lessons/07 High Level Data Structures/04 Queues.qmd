@@ -1,0 +1,60 @@
+---
+title: "Queues"
+---
+
+## Queues
+In America, a waiting line (such as the kind you encounter at a bank or supermarket), is simply referred 
+to as a *line*. In England and many other countries, a waiting line is called a *queue* (pronounced like the 
+letter Q). The following illustrates a real-world queue that you might encounter at a local movie theater:
+
+![](images/lesson17-20.png){fig-align="center"}
+
+Person A is buying a ticket to see the next Star Wars movie. Persons B, C, D, and E are waiting in line 
+to buy their tickets. The four of them are considered to be waiting in the queue. Since person A is in the
+process of buying his ticket, he is not considered to be part of the queue (i.e., he is not waiting). Person 
+B is at the front, or head, of the queue, and will be the next person to be served. Person E is at the back, 
+or end, of the queue, and must wait for everyone ahead to be served before being able to buy a ticket.
+
+**Queues** are known as First-In, First-Out (FIFO) data structures. Assuming that no one breaks or cuts in 
+line, the first person to enter the queue will be the first person to leave the queue (and thus be the first 
+person served). Queues are extremely useful, both in the real-world and in computing, because they 
+enable us to control access to scarce resources (such as Star Wars tickets in the example above).
+
+The queue data structure models the behavior of real-world queues. It supports two primary operations: 
+**enqueue** and **dequeue**. The **enqueue** operation is used to add a new item to the back of the queue. This
+operator is analogous to a person getting in line. The **dequeue** operation is used to remove an item from
+the front of the queue. This operation is analogous to having the person at the head of the line step 
+forward to be served (and then of course to purchase grossly overpriced and over-buttered popcorn and a
+soda).
+
+More formally, a **queue** is a list in which all insertions take place at one end, the **back** of the queue, and 
+all deletions take place at the opposite end, the **front** (or head) of the queue. The basic queue data 
+structure does not allow the insertion or deletion of items from the middle. Thus, it does not support 
+concepts like people breaking or cutting in line, or giving up and leaving because the line is too long.
+
+Consider the following sequence of operations applied to an initially empty queue, and the resulting 
+queue configurations. In order to help clearly distinguish between the behavior of stacks verses queues, 
+the same data presented in the (numeric) stack example above is used (along with the same pattern of
+operations applied to the structure). Notice that, even though the order of operations is the same in both 
+of these examples, the contents of the two structures is quite different:
+
+![](images/lesson17-21.png){fig-align="center"}
+
+Here is a recap of terminology associated with stacks and queues:
+
+| Term | Definition |
+|--|:--------|
+| Item | An element within the stack or queue that contains a value |
+
+| Term | Definition |
+|--|:--------|
+| Push | Operation to add an item to the top of the stack |
+| Pop | Operation to remove (and return) the item at the top of the stack |
+| Top | Always refers to the top item in the stack |
+
+| Term | Definition |
+|--|:--------|
+| Enqueue | Operation to add an item to the back of the queue |
+| Dequeue | Operation to remove (and return) the item at the back of the queue |
+| Front | Always refers to the front item in the queue |
+| Back | Always refers to the back item in the queue |

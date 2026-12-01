@@ -1,0 +1,187 @@
+---
+title: "Breaking Problems Down"
+---
+
+## Breaking problems down
+Consider a simple question: Let's say that there are ten students in the class. Suppose that some activity
+requires pairing students in groups of two. How many unique groups could be generated? That is, how
+many ways could the class be split up into groups of two? Although not particularly difficult, the
+answer is not obvious at first. A strategy may be to simplify the problem into a trivial case, and build up
+from there. We could do this by first considering a class of two students. How many groups of two
+could be formed? Clearly, only one. There is only one way to group two students in groups of two.
+Let's add a third student. In fact, let's consider the three students, S~1~, S~2~, and S~3~. How many ways could
+groups of two be formed from these three students? Let's try to enumerate them all:
+
+1. S~1~ and S~2~;
+
+2. S~1~ and S~3~; and
+
+3. S~2~ and S~3~.
+
+
+So there are three ways to form groups of two from three total students. What about four total students,
+S~1~ through S~4~?
+
+1. S~1~ and S~2~;
+
+2. S~1~ and S~3~;
+
+3. S~1~ and S~4~;
+
+4. S~2~ and S~3~;
+
+5. S~2~ and S~4~; and
+
+6. S~3~ and S~4~
+
+
+There are six ways to form groups of two from four total students. One more: what about five total
+student, S~1~ through S~5~?
+
+1. S~1~ and S~2~;
+
+2. S~1~ and S~3~;
+
+3. S~1~ and S~4~;
+
+4. S~1~ and S~5~;
+
+5. S~2~ and S~3~;
+
+6. S~2~ and S~4~;
+
+7. S~2~ and S~5~;
+
+8. S~3~ and S~4~;
+
+9. S~3~ and S~5~; and
+
+10. S~4~ and S~5~.
+
+
+There are ten ways to form groups of two from five total students. How does this scale to more
+students? Take a look at this table (note that there are exactly zero ways to form groups of two from a
+single student!):
+
+|Student|Groups|
+|:-:|:---:|
+|1|0|
+|2|1|
+|3|3|
+|4|6|
+|5|10|
+|6|15|
+|7|21|
+|8|28|
+|9|36|
+|10|?|
+
+
+Can you guess the number of groups of two that can be formed with ten students? Can you see a pattern
+that gives the number of groups from some number of students? Take a closer look at a subset of the
+table above:
+
+|Student|Groups|
+|:-:|:---:|
+|1|0|
+|<span style="color:red">2</span>|<span style="color:red">1</span>|
+|3|<span style="color:red">3</span>|
+
+
+For the case of three students, it seems that we can calculate the number of groups of two that can be
+formed as the sum of the number of groups of two that can be formed with two students plus those two
+students (i.e., 1 + 2 = 3). Let's see if this continues to work out with four students:
+
+|Student|Groups|
+|:-:|:---:|
+|1|0|
+|2|1|
+|<span style="color:red">3</span>|<span style="color:red">3</span>|
+|4|<span style="color:red">6</span>|
+
+
+To calculate how many groups of two can be formed with four students, we can sum the number of
+students in the row above (3) with the number of groups that can be formed with that many students (3):
+(3 + 3 = 6).
+
+And one more:
+
+|Student|Groups|
+|:-:|:---:|
+|1|0|
+|2|1|
+|3|3|
+|<span style="color:red">4</span>|<span style="color:red">6</span>|
+|5|<span style="color:red">10</span>|
+
+
+The number of groups of two that can be formed with five students is the number of groups of two that
+can be formed with four students (6) plus those four students (4): (6 + 4 = 10). And now, we can
+calculate the number of groups of two that can be formed with 10 students:
+
+|Student|Groups|
+|:-:|:---:|
+|1|0|
+|2|1|
+|3|3|
+|4|6|
+|5|10|
+|6|15|
+|7|21|
+|8|28|
+|<span style="color:red">9</span>|<span style="color:red">36</span>|
+|10|<span style="color:red">45</span>|
+
+How can we generalize this for any number of students (say, *n*)? It turns out that we can use a
+recurrence relation to describe this behavior.
+
+::: {.callout-tip title="Definition"}
+A **recurrence relation** is an equation that recursively defines a sequence. That is, each term in the sequence is defined as a function of the preceding terms in some way.
+:::
+
+For example, in the table above the number of groups of two that can be formed with ten students is a
+function of the number of groups of two that can be formed with nine students. And that itself is a
+function of the number of groups of two that can be formed with eight students. And this goes on.
+Ultimately, however, we can establish some base (or trivial) case that is immediately answerable. For
+example, we can say (without needing to think about it too much) that no groups of two can be formed
+with one student. In fact, this is the simplest case for this problem. It is the base (or trivial) case.
+
+Recurrence relations must ensure that, at some point, the base case is achievable. That is, the problem
+must be repeatedly broken down into smaller and smaller versions of itself, eventually reaching the base
+case. The solution to a specific term in the sequence is then built back up, from the base case!
+Algorithms that repeatedly break something down until a base case is reached and build a solution back
+up are known as **divide and conquer** algorithms.
+
+For the groups of students problem stated above, we can define a function, *G(n)*, that calculates the
+number of groups of two that can be formed from n total students. We could express this function as
+follows:
+$$\begin{equation}
+G(n) =
+   \left\{\begin{array}{lr}
+       0 &\text{, if } n = 1\\
+       (n-1)+G(n-1) &\text{, otherwise} 
+    \end{array}\right.
+ \end{equation}$$
+
+We read this as follows: the number of groups of two that can be formed from n students is:
+
+• 0, if the number of students, n, is 1; or
+
+• n minus 1 plus the number of groups of two that can be formed from n minus 1 students,
+otherwise.
+
+Although fully understanding this at this point is not necessary, note how the second part of the function
+is dependent on the function itself. That is, the *otherwise* part breaks the problem down a bit into a
+smaller version of itself via *G(n – 1)*. The interesting thing is that the problem can be broken down
+enough times to ensure that the base case is eventually reached! If *n* is some positive number greater
+than 0, the recurrence relation will break down the problem until *n* is 1, at which point the base case is
+reached (and everything stops).
+
+Formally, the equation above is known as a recurrence relation because it is defined in terms of itself. It
+also has two separate parts, and the result depends on the input value. In mathematics, we refer to this
+type of function as a piecewise function. This particular function has two pieces:
+
+• The first results in 0, but only if the input value, n, is 1; and
+
+• The second results in a broken down version of itself, otherwise (i.e., for values of n that are not
+1).

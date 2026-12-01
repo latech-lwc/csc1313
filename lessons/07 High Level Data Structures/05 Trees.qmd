@@ -1,0 +1,115 @@
+---
+title: "Trees"
+---
+
+## Trees
+Although there are many different types of tree-like data structures, we will focus on the **binary tree** in 
+this lesson. First, let's recall the various searching algorithms that were discussed in previous lessons. 
+One in particular was especially efficient on sorted data: the binary search. The binary search works 
+well because it effectively halves the search space with each comparison. The strategy is to 
+continuously pick the middle value in a portion of the list making up half of what is left to search 
+through. Initially, the middle of the list is picked. If the specified value is not found, then the half of the
+list that it cannot be contained within is discarded, and the process repeats with the other half of the list. 
+This idea of halving the search space with a single comparison is the foundation for the binary tree.
+Earlier, you learned that linked lists were made up of nodes that point to other nodes in a linear or 
+sequential fashion. These other nodes could be considered neighbors. Reaching the nodes in a linked 
+list is performed by following the link component of each node until the tail of the list is reached. One 
+could maintain a sorted linked list and implement the binary search, for example. Binary trees are also 
+made up of nodes; however, instead of a node containing a link to some next *neighbor* node, each node 
+in a binary tree contains two link components. These link components are known as the node's children.
+This represents a different relationship between nodes.
+
+Perhaps it is best to see what a tree actually looks like for reference:
+
+![](images/lesson17-22.png){fig-align="center"}
+
+The top node in the tree is known as the **root** of the tree. In a binary tree, each node has up to two 
+**children**. In the tree above, the root node has two children (one to the left, and one to the right – which 
+is usually where we place them). In turn, these two children have children of their own. This can 
+continue many times; however, at some point there will be nodes at the bottom of the tree that do not 
+have children. These nodes are known as **leaf** nodes. Collectively, they are referred to as the **leaves** of 
+the tree.
+
+Why is this data structure called a binary tree? Well, if we were to turn the image above upside-down, it
+would look kind of like a real tree with a root at the bottom that splits into branches. Each branch splits 
+into more, and so on, until the leaves are reached. It is called a **binary tree** because each node in the 
+tree has, at most, two children. As branches are followed down the tree, the tree repeatedly splits into 
+two halves, much like the process behind the binary search.
+
+Sometimes it is useful to only consider parts of the tree. These parts are known as **subtrees**:
+
+![](images/lesson17-23.png){fig-align="center"}
+
+Although there is only a single root in a binary tree (always the node at the top of the tree), each subtree 
+can be said to have a node that serves as its root. For example, the node labeled “left child” in the tree
+above can be said to be the root of the shaded subtree on the left.
+
+The nodes in a binary tree are arranged in levels. A **level** can be said to be a horizontal *slice* of the 
+binary tree. In the tree above, for example, the nodes labeled “left child” and “right child” are at the 
+same level. In fact, they are at level 1. The root is at level 0. For a binary tree that is **balanced** (i.e., 
+one that isn't lopsided with too many extra nodes on any side), the number of levels is a function of the 
+number of nodes. In a binary tree containing *n* nodes, there can be, at most, $⌈log_2n ⌉$ levels. Intuitively,
+this makes sense since each level down the tree splits that part of the tree in half. In the tree above, there
+are 12 nodes; thus, there can be at most $⌈log_212⌉=⌈3.58⌉=4$ . In fact, there are four levels in the tree!
+
+The most useful binary trees implement an internal ordering of the nodes. **Ordered binary trees** are 
+binary trees that abide by the rule that, given any node, the values of all children in the left subtree are 
+less than the value of the node. Similarly, the values of all children in the right subtree are greater than 
+(or sometimes greater than or equal to) the value of the node. This is also referred to as a **binary search**
+**tree**. Here is an example of an ordered binary tree:
+
+![](images/lesson17-24.png){fig-align="center"}
+
+Notice that, for any node in the tree, the values of all children in its left subtree are less than the value of 
+the node. Similarly, the values of all children in its right subtree are greater than the value of the node. 
+For example, the values of all nodes to the left of the root are all less than seven, and the values of all 
+nodes to the right of the root are all greater than 7.
+
+If we were to place all nodes at the same level (i.e., all next to each other) and remove all links to 
+children, this binary tree would look very much like a sorted array:
+
+![](images/lesson17-25.png){fig-align="center"}
+
+Notice that we can easily implement a binary search! An ordered binary tree actually works very much 
+the same way. To search for a value, we begin at the root and compare its value to the desired value. If 
+the desired value is less than the value of the root, we follow the link to the left and continue. If the 
+desired value is greater than the value of the root, we follow the link to the right and continue. This 
+exactly replicates the behavior of the binary search. If we find a node that is equal to the desired value, 
+then the search is successful. If we reach a leaf node that is not equal to the desired value, then the 
+search is unsuccessful.
+
+An interesting aspect of the binary tree is that we can use an array to represent one in memory. The root
+of the tree is placed at the first position in the array (i.e., at index 0). The children of any node are easily
+found as follows:
+    • The left child of a node at index *i* is at index $2i+1$ ;
+    • The right child of a node at index *i* is at index $2i+2$ ; and
+    • The parent of a node at index *i* is at index $⌊(i−1)/2⌋$ .
+Take a look at the previous tree again:
+
+![](images/lesson17-24.png){fig-align="center"}
+
+This tree can be represented by an array as follows:
+
+![](images/lesson17-26.png){fig-align="center"}
+
+The arrows are there to illustrate a few of the nodes and their children. For example, the root node is at 
+index 0. Its children are at indexes $2(0)+1=1$ and $2(0)+2=2$ . This is illustrated by the arrows 
+pointing from the root node in the array. As another example, the children of the node containing the 
+value 2 (which is at index 3) are at indexes $2(3)+1=7$ and $2(3)+2=8$ . Nodes with missing children 
+are still included in the array (i.e., space is left for the missing children). As a final example, the parent 
+of the node containing the value 6 (which is at index 10) is at index $⌊(10−1)/2⌋=⌊9/2⌋=⌊4.5⌋=4$. 
+These are all confirmed in the tree above.
+
+Here is a recap of terminology associated with trees:
+
+| Term | Definition |
+|--|:--------|
+| Binary Tree | A tree where each node has at most two children |
+| Node | An element of a tree that contains data and references to all child nodes |
+| Root | Always refers to the topmost node |
+| Children | Nodes attached to a parent |
+| Parent | Any node with children |
+| Leaf | A node that does not have any children (opposite of parent) |
+| Subtree | A subset of attached nodes within a tree. The topmost node of a subtree forms the root of that subtree (or a “subroot” of the entire tree) |
+| Level | Starting at 0 for the root, the level of a node is how far down the tree that node is |
+| Balanced | A tree whose maximum level is, at most, log base 2 of the number of nodes within the tree |

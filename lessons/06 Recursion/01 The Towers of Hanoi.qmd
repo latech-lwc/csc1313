@@ -1,0 +1,96 @@
+---
+title: "The Towers of Hanoi"
+---
+
+## The Towers of Hanoi
+Although a lot of problems exist, it is often fun (and interesting) to study games to see if we can glean
+anything of value from them beyond just entertainment. In some cases, we actually learn useful tactics
+that can help us solve *real* problems later on. The Towers of Hanoi is an old, simple game (in
+principle). You are presented with three pegs (or towers) on which you can move various discs around.
+Initially, the discs rest on a single tower (the largest is on the bottom and the smallest is on the top). The
+objective is to move the discs from this *source* tower to some *destination* tower. But there are rules:
+
+1. Only a single disc can be moved at a time;
+
+2. No larger disc may ever be placed on top of a smaller disc; and
+
+3. Moving a single disc constitutes one move.
+
+The objective, of course, is to move all of the discs from a source tower to a destination tower in the
+minimum number of moves. Here is an example of what the start of the game looks like (with three
+discs):
+
+![](images/Lesson16-01.png){fig-align="center"}
+
+The game is interesting because it presents us with an optimization problem. That is, the goal is not just
+to find a solution (i.e., to successfully move the discs from the source tower on the left to the destination
+tower on the right), but to find one that is optimal (i.e., that results in some minimum number of moves).
+It is quite easy to eventually find a solution in, say, 100 moves. In fact, we can probably make mostly
+random moves and get there within 100.
+
+The minimum number of moves required to solve the Towers of Hanoi with three discs turns out to be
+seven! In fact, here are the moves:
+
+![](images/Lesson16-02.png){fig-align="center"}
+
+Trying our hand at solving the puzzle with one, two, three discs, and so on, may lead to some idea of
+where to place the first disc. We also notice a pattern; however, it is not so straightforward. In fact,
+attempting to design an algorithm to solve the puzzle would most likely be difficult at this point. It
+would undoubtedly involve repetition, and breaking down the problem so that it can be reasoned about
+and an algorithm designed is not as simple as it may initially appear
+
+The simplest case of the Towers of Hanoi is one with a single disc. The minimum number of moves
+required in this case is, trivially, one (move the disc from the source tower to the destination tower). We
+can create a table that, given an initial number of discs, provides the minimum number of moves
+required for a Towers of Hanoi problem with that many discs:
+
+|Number of Discs|Minimum number of moves|
+|:-:|:---:|
+|1|1|
+|2|3|
+|3|7|
+|4|15|
+|5|31|
+|6|63|
+
+In the general case of *n* discs, how many moves would it minimally take? Do you see a pattern? A
+quick look indicates that the minimum number of moves required appears to double each time a disc is
+added. For example, one disc requires one move. Two discs requires three moves (a bit more than
+double the number of moves required for a single disc). Three discs requires seven moves (a bit more
+than double the number of moves required for two discs). And so on
+
+It appears that the minimum number of moves required can be represented as a power of two of the
+number of discs. In the case of a single disc, we have: $2^{1} = 2$; and $2 - 1 = 1$. In this case, that's $2^{1}-1$ moves (minimally). In the case of two discs, we have: $2^{2} = 4$; and $4 - 1 = 3$. That's $2^{2} - 1$ moves. And in the case of three discs, we have $2^{3} = 8$; and $8 - 1 = 7$. That's $2^{3} - 1$ moves. Generalizing this for *n* discs, we simply have $2^{*n*} - 1$ moves (minimally)! Here's the updated table:
+
+|Number of Discs|Minimum number of moves|
+|:-:|:---:|
+|1|1|
+|2|3|
+|3|7|
+|4|15|
+|5|31|
+|6|63|
+|*n*|$2^{n} - 1$|
+
+Let's suppose that it takes 1 second for you to make a single move. How long would it take to complete
+the puzzle with six discs? Since it takes 63 moves to complete the puzzle with six discs, and each move
+takes 1 second, then it would take slightly over one minute to complete the puzzle. Since the number of
+moves effectively doubles each time a disc is added to the problem, so does the time it takes to solve the
+puzzle! For example, it would take approximately two minutes to solve a puzzle with seven discs,
+approximately 16 minutes for a puzzle with ten discs, and approximately 11 days for a puzzle with 20
+discs!
+
+Suppose that your computer could make 500 million moves per second (which is probably about right!).
+A quick calculation shows us that the Towers of Hanoi with 30 discs would take a little over two
+seconds. Again, it doubles with every additional disc. For example, it would take your computer
+approximately four seconds for a puzzle with 31 discs, approximately one minute for puzzle with 35
+discs, and approximately one hour for a puzzle with 41 discs. And it would take almost one month for a
+puzzle with 50 discs! One month for a fast computer that can make 500 million moves per second!
+
+It is said that a group of monks are working to solve the Towers of Hanoi with 64 golden disks. They
+believe that, once solved, it will be the end of the world. They move the discs by hand. Think of the
+size of the discs to be able to stack 64 of them (golden ones, mind you) on a single tower! They must
+require pulleys, ropes, many monks for each move, and so on. Suppose that they can make one move
+every ten minutes (which is quite fast, considering). It would take them over 350 billion millennia
+(that's over 350 billion thousand years) to solve the puzzle in the minimum ~18.4 quintillion moves! I'm
+not worried...

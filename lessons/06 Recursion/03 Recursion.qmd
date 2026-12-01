@@ -1,0 +1,220 @@
+---
+title: "Recursion"
+---
+
+## Recursion
+In computer science, recursion is usually understood to be the idea of a subprogram repeatedly calling
+itself. Of course, at some point this repeated calling has to stop (otherwise, it would be an infinite loop).
+In a previous lesson, we envisioned recursion as a spiral of sorts. Each time a subprogram calls itself,
+we descend down a level of the spiral until we eventually reach the bottom (some base or trivial case).
+At that point, execution begins to *unwind* as the subprogram calls complete and we retrace our path back
+up through the various levels until finally arriving at the *top* level where execution began. This is when
+the solution is built back up. Generally, however, recursion is just another name for recurrence relation.
+
+::: {.callout-tip title="Definition"}
+**Recursion** is the process of breaking down a problem into smaller and smaller versions of
+itself until a base or trivial case is reached. Recursion must have two parts: (1) a base or trivial case
+that provides an immediate answer to some specified input; and (2) a recursive step that breaks the
+problem down into a smaller version of itself.
+:::
+
+Recursion is the programming equivalent of mathematical induction (which is just defining something in
+terms of itself). To illustrate this more clearly, let's take a look at a simple algorithm that computes a
+base to some power (i.e., x^y^):
+```python
+# compute 2^10
+x = 2
+y = 10
+pow = 1
+
+for i in range(0, y):
+    pow *= x
+
+print("{}^{} = {}".format(x, y, pow))
+```
+
+This example computes 2^10^ (1024). It basically multiplies one by the base *(x) y* times. When the base is
+two and the exponent is ten, it multiples one by two, ten times (i.e., 1 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 *
+2).
+
+To convert this iterative algorithm to a recursive one, we must first define the recurrence relation that
+solves the problem. First, the base or trivial case. For exponents, that's simple: $x^{0} = 1$. That is, anything raised to the power zero is always one. The recursive step takes more thought. A hint is to observe how powers can be broken down. For example: $2^{2} = 2 * 2$. Extending this, $2^{3} = 2 * 2 * 2$. This can be rewritten as $2^{3} = 2 * 2^{2}$. We can extend this further: $2^{4} = 2 * 2^{3}$. Notice how the exponents can be repeatedly broken down into smaller exponents. The trick is to see if the base case is eventually reached.
+
+Let's take a look at the first example again: $2^{2} = 2 * 2$. Technically, $2^{2} = 2 * 2^{1}$. And $2^{1} = 2 * 2^{0}$! So the base case can eventually be reached. We can now formally define a recurrence relation for some function `Pow(x, y)` as follows:
+
+$$\begin{equation}
+Pow(x, y) =
+   \left\{\begin{array}{lr}
+       1 &\text{, if } y = 0\\
+       x*Pow(x, y-1) &\text{, otherwise} 
+    \end{array}\right.
+ \end{equation}$$
+
+Let's see if it works with an example: 2^5^ (which is 32). In the recurrence relation above, we would call the function with Pow(2, 5). Since y is not zero, the second (recursive) case is applied resulting in 2 * Pow(2, 4). To calculate Pow(2, 4), the second case is applied again resulting in 2 * Pow(2, 3). And to calculate Pow(2, 3), we apply the second case another time which results in 2 * Pow(2, 2). We have to apply the second case a few more times: first with Pow(2, 2) which results in 2 * Pow(2, 1), and lastly with Pow(2, 1) which results in 2 * Pow(2, 0). At this point, the first (base) case is applied (since y is 0) resulting in 1. We can now build it all back up: 1 * 2 * 2 * 2 * 2 * 2 = 32.
+
+Perhaps this is best illustrated as follows; first with the recursive calls:
+
+Pow(2, 5)
+
+&emsp;2 * Pow(2, 4)
+
+&emsp;&emsp;2 * Pow(2, 3)
+
+&emsp;&emsp;&emsp;2 * Pow(2, 2)
+
+&emsp;&emsp;&emsp;&emsp;2 * Pow(2, 1)
+
+&emsp;&emsp;&emsp;&emsp;&emsp;2 * Pow(2, 0)
+                     
+
+Now let's build the result back up:
+
+~~Pow(2, 5)~~ <span style="color:red">32</span>
+
+&emsp;2 * ~~Pow(2, 4)~~ <span style="color:red">16</span>
+
+&emsp;&emsp;2 * ~~Pow(2, 3)~~ <span style="color:red">8</span>
+
+&emsp;&emsp;&emsp;2 * ~~Pow(2, 2)~~ <span style="color:red">4</span>
+
+&emsp;&emsp;&emsp;&emsp;2 * ~~Pow(2, 1)~~ <span style="color:red">2</span>
+
+&emsp;&emsp;&emsp;&emsp;&emsp;2 * ~~Pow(2, 0)~~ <span style="color:red">1</span>
+
+Notice how, at each step in the building back up, the result of the recursive calls combine to form simple
+arithmetic problems (e.g., 2 * Pow(2, 0) becomes 2 * 1 which equals 2). The arithmetic results form the
+answer to a previous recursive call (which is then replaced to form another simple arithmetic problem).
+
+Here's another interesting mathematical function: the factorial. Let's first look at its recursive definition:
+
+$$\begin{equation}
+Frac(n) =
+   \left\{\begin{array}{lr}
+       1 &\text{, if } n = 0\\
+       n*Frac(n-1) &\text{, otherwise} 
+    \end{array}\right.
+ \end{equation}$$
+
+ The factorial function repeatedly multiplies some integer by all the integers below it (up to 1). For
+example, five factorial (referred to as 5!) = 5 * 4 * 3 * 2 * 1 = 120. To see how this works, let's take a
+look at some examples:
+
+5! = 5 * 4 * 3 * 2 * 1 = 120
+
+4! = 4 * 3 * 2 * 1 = 24
+
+3! = 3 * 2 * 1 = 6
+
+2! = 2 * 1 = 2
+
+1! = 1
+
+Note how 4! is embedded within 5!:
+
+5! = 5 * <span style="color:red">4 * 3 * 2 * 1</span>
+
+And so on. In fact, we could say that 5! = 5 * 4!, and 4! = 4 * 3!, and 3! = 3 * 2!, and so on. This
+clearly breaks the problem down into smaller and smaller versions of itself. So what is the base case?
+Perhaps it's just that 1! = 1. Although correct, mathematicians actually prefer 0! = 1 (as illustrated in the
+recurrence relation above). So the breaking down occurs as follows:
+
+5! = 5 * 4!
+
+4! = 4 * 3!
+
+3! = 3 * 2!
+
+2! = 2 * 1!
+
+1! = 1 * 0!
+
+0! = 1
+
+
+And now we can implement a recursive factorial function as follows:
+```python
+def fact(n):
+    if (n == 0):
+        return 1
+    else:
+        return n * fact(n - 1)
+```
+
+And to compute 5!:
+```python
+print("5! = {}".format(fact(5)))
+```
+
+Let's see how the recursion works as in the previous Pow example; first with the recursive calls:
+
+fact(5)
+
+&emsp;5 * fact(4)
+
+&emsp;&emsp;4 * fact(3)
+
+&emsp;&emsp;&emsp;3 * fact(2)
+
+&emsp;&emsp;&emsp;&emsp;2 * fact(1)
+
+&emsp;&emsp;&emsp;&emsp;&emsp;1 * fact(0)
+
+
+Next with the building back up:
+
+~~fact(5)~~ <span style="color:red">120</span>
+
+&emsp;~~5 * fact(4)~~ <span style="color:red">24</span>
+
+&emsp;&emsp;~~4 * fact(3)~~ <span style="color:red">6</span>
+
+&emsp;&emsp;&emsp;~~3 * fact(2)~~ <span style="color:red">2</span>
+
+&emsp;&emsp;&emsp;&emsp;~~2 * fact(1)~~ <span style="color:red">1</span>
+
+&emsp;&emsp;&emsp;&emsp;&emsp;~~1 * fact(0)~~ <span style="color:red">1</span>
+
+::: {.callout-note title="Did you know" .column-margin}
+Although not always simple, any iterative algorithm can be converted to a recursive one and vice versa!
+:::
+
+Try implementing an iterative factorial algorithm (in Python)
+
+Another interesting mathematical function is one that generates the Fibonacci sequence. Although it has
+been featured in a puzzle, no actual function was provided. Let's take a look at the Fibonacci sequence:
+0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, …
+
+A term in the sequence can be calculated as the sum of the two previous terms. For example, the
+seventh term (8) is the sum of the fifth and sixth terms (3 and 5). Here's a recurrence relation for the
+Fibonacci sequence:
+
+$$\begin{equation}
+Fib(n) =
+   \left\{\begin{array}{lr}
+       0 &\text{, if } n = 1\\
+       1 &\text{, if } n = 2\\
+       Fib(n-1)+Fib(n-2) &\text{, otherwise} 
+    \end{array}\right.
+ \end{equation}$$
+
+
+Note that this recurrence relation has two base cases! This is necessary since the recursion requires the
+sum of the *two* previous terms. The first term in the sequence, Fib(1), is 0 (the first base case). The
+second term in the sequence, Fib(2), is 1 (the second base case). The remaining terms are calculated
+recursively as the sum of the previous two terms, Fib(*n* – 1) + Fib(*n* – 2). Here's how the recursion
+breaks down for Fib(6) (which equals 5). Since there are multiple branches of recursion (i.e., two parts
+to each recursive call), we'll use a different method to show the recursion:
+
+![](images/Lesson16-03.png){fig-align="center"}
+
+At the top, Fib(6) breaks down to Fib(5) + Fib(4). The figure then takes on an upside-down tree-like
+structure. Note how, if flipped upside-down, the top would form a root. The root then splits into two
+branches, each of which split into two more branches, and so on. The values at the bottom of the figure
+form what are called leaves. These represent the base cases, all either Fib(1) or Fib(2). In a future
+lesson, we will discuss trees more formally.
+
+We can build the result back up as follows:
+
+![](images/Lesson16-04.png){fig-align="center"}
+
+The result (at the top) is, as expected, 5.

@@ -1,0 +1,116 @@
+---
+title: "Stacks"
+---
+
+## Stacks
+**Stack** data structures are used, among other things, to model the behavior of stacks of real-world 
+objects. In order to understand this structure let’s begin by thinking about a simple stack of blocks:
+
+![](images/lesson17-17.png){fig-align="center"}
+
+In this stack, **C** is the top block, **B** is beneath **C**, and **A** is the bottom block. Assuming that the blocks 
+were added one at a time, how must this stack have been built? First, the bottom block, **A**, must have 
+been set, then **B** would have been placed on top of **A**, and finally **C** would have been placed on top of **B**.
+Note that the blocks must be added to the stack from bottom to top: **A**, then **B**, then **C**. The last block 
+placed on the stack will be the top block.
+
+Now, let’s think about removing a block from the stack. As any child could demonstrate, the block that 
+is most easily accessible is the top block (**C** in this case). Removing **C** from the stack leaves us with **B**
+sitting on top of **A**. It is interesting to note that the first item to be removed from the stack, **C**, was the 
+last item added to the stack (remember the order in which the blocks were added). In fact, assuming that
+you don't cheat and grab an item from the middle of the stack, the last item added on the stack would 
+always be the first taken off. For this reason, stacks are known as Last-In, First-Out (LIFO) data 
+structures.
+
+As mentioned earlier, the stack data structure models the behavior of real-world stacks of objects. The 
+two primary operations that can be applied to stack data structures are **push** and **pop**. The **push**
+operator is used to add a new item onto the top of the stack. The **pop** operator is used to remove the top 
+item from the stack. Stack data structures do not support the removal of items from the middle of the 
+stack. The stack of real-world blocks shown above could be modeled by applying the following 
+operations to an initially empty stack data structure:
+
+```
+    push A
+    push B
+    push C
+```
+
+The removal of C could subsequently be accomplished by issuing the pop command:
+
+```
+    pop
+```
+
+To be more formal, the **stack** data structure can be defined as a specialized type of list (an ordered 
+sequence of items) in which all insertions to and deletions from the list take place at one end. The end 
+of the list where the insertions and deletions are performed is known as the **top** of the stack. Stacks are 
+usually drawn vertically, so that the item at top of the stack appears literally as the topmost item in the 
+structure; however, they could just as easily be drawn sideways or upside down.
+
+In order to ensure that you have a clear understanding of the behavior of the stack data structure, 
+consider the following sequence of stack operations and pictorial representations of the stack that would 
+result after each operation is applied. Note again that the pop operation always removes the last item 
+placed on the top of the stack:
+
+![](images/lesson17-18.png){fig-align="center"}
+
+Now that you have some understanding of how stacks behave, it is natural to ask, “So what?” Why are 
+stacks of interest to computer scientists? In the real world, we routinely encounter stacks of objects 
+(e.g., CDs, dishes, bills). We use these stacks to temporarily hold objects until we are ready to use or 
+*process* them in some way. One important characteristic of all stacks (both the real-world type and their
+software counterpart) is that, due to their LIFO nature, they reverse the order of the objects they hold. 
+For example, if you place three CDs in a stack, AC/DC, then Iron Maiden, then Justin Bieber, and then 
+play the top one, you will unfortunately be listening to Justin Bieber and not AC/DC. In everyday life, 
+we tend to use stacks in situations where order is unimportant (e.g., for holding identical, non-perishable
+items like dinner plates).
+
+In a similar manner, stack data structures are used by computer software to temporarily hold data *objects*
+until they can be processed by the computer. However, instead of deemphasizing the LIFO nature of 
+stacks, in computing stacks tend to be used almost exclusively in situations where we specifically want 
+to process items in the opposite order than they were added to the structure.
+
+One common use of stacks in computing is to manage the execution of interruptible tasks. The utility of
+stacks for this purpose can easily be seen by a real-world analogy. Say that you are typing an English 
+paper (task one) and the phone rings. You pick up the phone (i.e., place task one on the stack of *on hold*
+processes) and begin a conversation with a friend (task two). During this conversation you get a second 
+phone call, so you put your friend on hold (i.e., place task two on the stack of *on hold* processes) and 
+take a call from your mom (task three). After a brief talk with mom, you switch back to your friend (i.e.,
+after task three completes, you **pop** task two off of the stack of *on hold* processes and restart it from the 
+point you left off). Finally, after a not-so-brief conversation with your friend, you return to your English
+paper (i.e., after task two completes, you **pop** task one off of the stack of *on hold* processes and restart it 
+where you left off).
+
+Note that in order to handle these interruptible tasks properly, a data structure such as a stack that 
+incorporates LIFO behavior must be employed.
+
+::: {.callout-important title="Activity" collapse=false}
+Try your hand at **push**ing the letters of the word PUPILS, one letter at a time, to a stack.
+
+Now pop each letter off of the stack, one at a time. While doing so, record each 
+popped letter to see the word formed after the pop operations are complete and the stack is empty again.
+:::
+
+As you can see, a stack can easily reverse a word. We can also use a stack to match parentheses in, for 
+example, mathematical expressions. The basic idea is to scan through an expression, one character at a 
+time, from left-to-right. Left (or open) parentheses are pushed on the stack. Right (or close) parentheses
+result in a pop (and a match of the left parenthesis that was just popped). Operators and operands are 
+ignored.
+
+Take a look at the following expression and its resulting stack operations. To make it easier to follow, 
+we'll change the orientation of the stack so that the top is to the right:
+
+`a + b * (c + (d - e) / (f / g))`  
+![](images/lesson17-19.png){fig-align="center"}
+
+So long as the stack is empty at the end, all parentheses have been matched.
+Create the table for the following expression:
+
+`(a + (b - c)`
+
+An error arises because the expression has been processed, but there is still an open parenthesis on the 
+stack. Now create the table for the following expression:
+
+`(a + b))`
+
+Another error arises because there is a close parenthesis left to process, but there is no matching open 
+parenthesis on the stack (it is empty).

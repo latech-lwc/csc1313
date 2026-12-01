@@ -1,0 +1,236 @@
+---
+title: "The Towers of Hanoi Reloaded"
+---
+
+## The Towers of Hanoi... Reloaded
+As noted earlier, crafting an algorithm for this puzzle is not as simple as it sounds. In fact, it is quite
+difficult to design an iterative algorithm for it. Let's see if we can use recursion to our advantage.
+Consider the puzzle with three discs:
+
+![](images/Lesson16-05.png){fig-align="center"}
+
+Suppose that the destination tower is the one on the right. The middle tower will be used as a spare. In
+order to move all three discs from the source tower to the destination tower, we can think of first
+needing to move two discs (the top two, in fact) from the source tower to the spare tower:
+
+![](images/Lesson16-06.png){fig-align="center"}
+
+Clearly this is not possible since we cannot move two discs simultaneously; however, let's continue with
+this *train of thought* for a moment. Supposing that we have successfully done this, then we would need
+to move the single disc left on the source tower to the destination tower:
+
+![](images/Lesson16-07.png){fig-align="center"}
+
+And all that would be left to do is to move the two discs that are on the spare tower over to the
+destination tower:
+
+![](images/Lesson16-08.png){fig-align="center"}
+
+Puzzle solved! However, as mentioned we cannot move two discs simultaneously. However, let's go
+back to the original state:
+
+![](images/Lesson16-09.png){fig-align="center"}
+
+In order to move the two top discs from the source tower to the spare tower, we first need to move the
+single top disc from the source tower to the destination tower:
+
+![](images/Lesson16-10.png){fig-align="center"}
+
+We can then move the second disc from the source tower to the spare tower:
+
+![](images/Lesson16-11.png){fig-align="center"}
+
+And we can finally move the small disc from the destination tower to the spare tower:
+
+![](images/Lesson16-12.png){fig-align="center"}
+
+In a sense, the three disc puzzle (i.e., moving three discs from the source tower to the destination tower)
+is a two-disc puzzle (moving the two top discs from the source tower to the spare tower), followed by a
+one-disc puzzle (moving the largest disc from the source tower to the destination tower), and finished
+with a two-disc puzzle (moving the two discs left on the spare tower to the destination tower).
+
+But of course, the two-disc puzzles are simply three one-disc puzzles! And a one-disc puzzle is simple:
+just move the disc from one tower to another. Moving one disc is, in fact, the base case of the Towers of
+Hanoi! Moving more than one disc can be broken down as a sequence of three smaller puzzles as
+follows:
+
+1. Move all but the bottom disc from the source tower to the spare tower;
+
+2. Move the largest disc from the source tower to the destination tower; and
+
+3. Move the discs on the spare tower to the destination tower.
+
+
+Or in general, given n discs:
+
+1. Move n – 1 discs from source to spare;
+
+2. Move 1 disc from source to destination; and
+
+3. Move n – 1 discs from spare to destination.
+
+
+We can design a recursive algorithm in Python as follows:
+```python
+def hanoi(n, src, dst, spr):
+    if (n == 1):
+        print("{} -> {}".format(src, dst))
+    else:
+        hanoi(n - 1, src, spr, dst)
+        hanoi(1, src, dst, spr)
+        hanoi(n - 1, spr, dst, src)
+```
+
+Note the parameters in the function `hanoi`. The variable *n* specifies the number of discs. The variables
+*src*, *dst*, and *spr* refer to the three towers. We can execute the algorithm and call the `hanoi` function
+(with three discs from a source tower A to a destination tower C using a spare tower B) as follows:
+```python
+hanoi(3, "A", "C", "B")
+```
+
+Here is the output:
+```python
+A -> C
+A -> B
+C -> B
+A -> C
+B -> A
+B -> C
+A -> C
+```
+
+The recursive function does require a little bit of explanation. Let's take a look at the initial call to the
+function again:
+```python
+hanoi(3, "A", "C", "B")
+```
+
+When this call occurs, the actual parameters, 3, “A”, “C”, and “B”, are passed in (or mapped) to the
+formal parameters, *n*, *src*, *dst*, and *spr*. To be clear, the source tower is A, and the destination tower is C. The first part of the recursive function, representing the base case when *n* = 1, is clear: simply move
+the single disc from *src* to *dst*. This is accomplished by displaying the move to the console
+```python
+print("{} -> {}".format(src, dst))
+```
+
+If *n* > 1, the recursive step is applied:
+```python
+hanoi(n - 1, src, spr, dst)
+hanoi(1, src, dst, spr)
+hanoi(n - 1, spr, dst, src)
+```
+ 
+That is, to move *n* discs from *src* to *dst* using *spr*, we must first move *n* – 1 discs from *src* to *spr* (using
+*dst* as the temporary spare tower), then move one disc from *src* to *dst*, and finally move the *n* – 1 discs
+moved previously from *spr* to *dst* (using *src* as the temporary spare tower). Let's look at the first call
+only along with the function definition:
+```python
+def hanoi(n, src, dst, spr):
+    ...
+    hanoi(n - 1, src, spr, dst)
+```
+
+In this call, the actual parameter, *n* – 1, is mapped to the formal parameter, *n*. So whatever *n* is in the
+function, when it is called again, it is with *n* – 1. Similarly, *src* is mapped to *src* (since moving *n* discs
+from some source results in moving *n* – 1 discs from that source first). The *n* – 1 discs, however, are
+moved to the spare tower (to get them out of the way). So the call maps *spr* as the actual parameter to
+*dst* as the formal parameter. Lastly, *dst* is mapped to *spr*. That is, the destination tower is temporarily
+used as the spare tower when moving the *n* – 1 discs out of the way.
+
+Perhaps this is best viewed dynamically, as each call is made. Let's illustrate this with a simple puzzle
+with two discs:
+```python
+hanoi(2, "A", "C", "B")
+```
+
+This call results in the following variable values:
+
+|n|src|dst|spr|
+|:-:|:-:|:-:|:-:|
+|2|A|C|B|
+
+The recursive step is then applied, which results in the following three recursive calls:
+
+
+&emsp;&emsp;&emsp;&emsp;<span style="color:red">1</span>&emsp;&ensp;<span style="color:red">A</span>&emsp;<span style="color:red">B</span>&emsp;&nbsp;<span style="color:red">C</span>
+
+hanoi(~~n - 1~~, ~~src~~, ~~spr~~, ~~dst~~)
+
+&emsp;&emsp;&emsp;&emsp;<span style="color:red">A</span>&emsp;&ensp;<span style="color:red">B</span>&emsp;<span style="color:red">C</span>
+
+hanoi(1, ~~src~~, ~~dst~~, ~~spr~~)
+
+&emsp;&emsp;&emsp;&emsp;<span style="color:red">1</span>&emsp;&ensp;<span style="color:red">B</span>&emsp;<span style="color:red">C</span>&emsp;&nbsp;<span style="color:red">A</span>
+
+hanoi(~~n - 1~~, ~~spr~~, ~~dst~~, ~~src~~)
+
+
+Since these are all one-disc puzzles, the base case is applied each time (which simply displays the move
+to the console). The first recursive call results in the the following variable values:
+
+|n|src|dst|spr|
+|:-:|:-:|:-:|:-:|
+|1|A|B|C|
+
+
+It therefore displays the following move: A → B. The second recursive call results in the the following
+variable values:
+
+|n|src|dst|spr|
+|:-:|:-:|:-:|:-:|
+|1|A|C|B|
+
+
+It therefore displays the following move: A → C. The third recursive call results in the the following
+variable values:
+
+|n|src|dst|spr|
+|:-:|:-:|:-:|:-:|
+|1|B|C|A|
+
+
+It therefore displays the following move: B → C. The three moves do, in fact, solve the two-disc
+puzzle. Note that the values for the three towers can be anything. The strings “A”, “B”, and “C” were
+used above; however, the integers 1, 2, and 3 would work just as well. If we wish, we can display the
+moves required for puzzles with one through four discs as follows:
+```python
+for i in range(1, 5):
+    print("The Towers of Hanoi with {} disc(s):".format(i))
+    hanoi((i, "A", "C", "B")
+    print()
+```
+
+The output of this modified algorithm is:
+```
+The Towers of Hanoi with 1 disc(s):
+A -> C
+
+The Towers of Hanoi with 2 disc(s):
+A -> B
+A -> C
+B -> C
+
+The Towers of Hanoi with 3 disc(s):
+A -> C
+A -> B
+C -> B
+A -> C
+B -> A
+B -> C
+A -> C
+
+The Towers of Hanoi with 4 disc(s):
+A -> B
+A -> C
+B -> C
+A -> B
+C -> A
+C -> B
+A -> B
+A -> C
+B -> C
+B -> A
+C -> A
+B -> C
+A -> B
+A -> C
+B -> C

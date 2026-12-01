@@ -103,6 +103,32 @@ website:
               - text: Random Number Generators
                 href: "lessons/05 Chaos/05 Random Number Generators.qmd"
 
+          - section: "06 Recursion"
+            href: "lessons/06 Recursion/index.qmd"
+            contents:
+              - text: The Towers of Hanoi
+                href: "lessons/06 Recursion/01 The Towers of Hanoi.qmd"
+              - text: Breaking Problems Down
+                href: "lessons/06 Recursion/02 Breaking Problems Down.qmd"
+              - text: Recursion
+                href: "lessons/06 Recursion/03 Recursion.qmd"
+              - text: The Towers of Hanoi Reloaded
+                href: "lessons/06 Recursion/04 The Towers of Hanoi Reloaded.qmd"
+
+          - section: "07 High Level Data Structures"
+            href: "lessons/07 High Level Data Structures/index.qmd"
+            contents:
+              - text: Introduction
+                href: "lessons/07 High Level Data Structures/01 Introduction.qmd"
+              - text: Lists
+                href: "lessons/07 High Level Data Structures/02 Lists.qmd"
+              - text: Stacks
+                href: "lessons/07 High Level Data Structures/03 Stacks.qmd"
+              - text: Queues
+                href: "lessons/07 High Level Data Structures/04 Queues.qmd"
+              - text: Trees
+                href: "lessons/07 High Level Data Structures/05 Trees.qmd"
+
 
 
       # - section: "Programs"
