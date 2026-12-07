@@ -1,0 +1,43 @@
+---
+title: The Main Loop
+---
+
+## The Main Loop
+
+After joining, the program repeats two steps forever. The variable `canAnswer` keeps track of where things stand: it is `True` only while a question is open and you have not yet answered.
+
+### Step 1: Handle Messages
+
+Handle every message from the server. Each message is split into words, so `"RESULT CORRECT 1850".split()` gives `["RESULT", "CORRECT", "1850"]`, and `parts[0]` is the command.
+
+- On `QUESTION`, allow an answer (`canAnswer = True`) and clear the result LEDs.
+
+- On `RESULT`, stop allowing answers and show the result (`parts[1]`).
+
+### Step 2: Check the Switches
+
+Check each of the four switches. The loop `for choice in choices` reads each switch pin. When one reads HIGH, `choices.index(choice)` finds its position `i`, so `answers[i]` is its letter.
+
+Inside that `if`, add your code: if an answer is allowed, send the `ANSWER` message for `answers[i]`, then stop allowing answers. A press when no question is open, or a second press after answering, still prints the selection but sends nothing.
+
+## Cleaning Up
+
+The whole loop is wrapped in a `try` block. Pressing Ctrl+C or losing the connection ends the program, and the `finally` part always resets the GPIO pins and closes the socket.
+
+## Testing
+
+When your program is running, every message sent and received is printed to the console. Watch these as you play: they are the conversation between your RPi and the server. When your instructor opens the first question, every RPi in the room prints `received: QUESTION 1` at the same moment. That's the network at work!
+
+The console output is your best tool. Every message your program sends or receives is printed, so you can see exactly where the conversation breaks down. If something goes wrong, the error message usually points straight at the problem:
+
+| What you see | Likely cause |
+|---|---|
+| `ConnectionRefusedError` | The server isn't running, or the port is wrong. |
+| `TimeoutError`, `No route to host`, or the program hangs at the start | The IP address is wrong, or your RPi is on a different network. |
+| `TypeError: 'str' object cannot be interpreted as an integer` | `PORT` has quotation marks around it. |
+| `TypeError: a bytes-like object is required, not 'str'` | A string was sent without converting it to bytes. Use `encode()`. |
+| Your name never appears on the projector | `JOIN` wasn't sent, or it is missing its `"\n"`. The server waits for the newline before reading a message. |
+| `ERROR JOIN needs your 8-digit student ID` | `ID` is empty or not exactly eight digits. |
+| `ERROR that student ID is already connected` | Another copy of your program is still running, or the ID was mistyped and belongs to a classmate. |
+| Pressing a switch prints `selection:` but never `sending: ANSWER` | No question is open, or you have already answered. |
+| Pressing a switch doesn't print `selection:` at all | The switch is miswired, or not connected to +3.3V (check the bridge across the middle of the power rail). |

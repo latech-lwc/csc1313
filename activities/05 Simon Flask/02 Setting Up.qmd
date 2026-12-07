@@ -1,0 +1,55 @@
+---
+title: Setting Up
+---
+
+## Create and Activate a Virtual Environment
+
+When developing a flask app, it is considered best practice to first setup a virtual environment.
+
+To setup a virtual environment with python, open your terminal in your workspace and run the following command based on your system:
+
+```sh
+# on windows,you might use the `python` command
+python -m venv .venv
+```
+
+```sh
+# on windows,you might use the `py` command
+python -m venv .venv
+```
+
+```sh
+# on mac and linux based machines, you typically use `python3` instead of `python` or `py`
+python3 -m venv .venv
+```
+
+To activate the virtual environment in the terminal, run the following:
+
+```sh
+# for windows, if you're using Powershell...
+.venv\Scripts\activate.ps1
+```
+
+```sh 
+# for windows, if you're using Command Prompt...
+.venv\Scripts\activate.bat
+```
+
+
+```sh 
+# for mac and linux
+source .venv/bin/activate
+``` 
+
+There should be some sort of indication in you terminal that the virtual environment is active such as `(.venv)` on the left hand side of the prompt.
+
+
+## Install Packages
+
+Now that the virtual environment is activated, let's install some python packages we will need.
+
+```
+pip install flask
+```
+
+The flask library includes most tools we will need for a Flask app. There are additional extensions you can install depending on additional use cases.

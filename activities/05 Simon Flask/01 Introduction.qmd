@@ -1,0 +1,20 @@
+---
+title: Introduction
+---
+
+## Introduction
+
+In this programming activity, you're going to create a Flask app that allows you to play the classic game of Simon where a sequence of colors is given to you, and then you have to repeat that sequence of colors.
+
+It is recommended that you partner up with someone else and have one person create the backend of the application and have another person create the frontend.
+
+Once each person has created their respective parts, you can share the code with each other for record keeping purposes.
+
+
+## The Backend
+
+The Flask app will serve as the backend for this program. This means we will send data from another application to the Flask app in the form of a *request*, and the Flask app will process that *request* and return some sort of *response* to the application that made the request.
+
+For the purposes of keeping this as simple as possible, our Flask app will only serve as an API for transmitting JSON formatted data. *JSON* stands for *JavaScript Object Notation* and the JSON format is considered a standard for data interchange. To read more about it, read [ECMA 404: The JSON Data Interchange Syntax](https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf). 
+
+Since we are working in Python, its typically convenient to work with **dictionaries** when you need to **jsonify** data as the Python dictionary is fairly close in appearance to JSON formatted data. Conveniently, Flask has a function to take in a dictionary, jsonify it, and then create a formal response for us that we can then return to the application that made a request.

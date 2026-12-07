@@ -1,0 +1,32 @@
+---
+title: Pihoot
+---
+
+[01 Introduction](01 Introduction.qmd)
+
+[02 Clients and Servers](02 Clients and Servers.qmd)
+
+[03 The Protocol](03 The Protocol.qmd)
+
+[04 The Circuit](04 The Circuit.qmd)
+
+[05 Setup and LEDs](05 Setup and LEDs.qmd)
+
+[06 Talking to the Server](06 Talking to the Server.qmd)
+
+[07 The Main Loop](07 The Main Loop.qmd)
+
+[08 Homework](08 Homework.qmd)
+
+## Instructor Files
+
+The following files are used to run the activity. Students need only the template.
+
+- [client-TEMPLATE.py](files/client-TEMPLATE.py) - the starting point for students
+- [client.py](files/client.py) - a completed client
+- [quizServer.py](files/quizServer.py) - the quiz server that runs on the instructor's computer
+- [questions.txt](files/questions.txt) - an example question file
+- [roster_example.csv](files/roster_example.csv) - an example class roster
+- [testBots.py](files/testBots.py) - connects fake students to the server for testing
+
+Run the server with `python3 quizServer.py`. To only allow students who appear on a class roster to join, use `python3 quizServer.py --roster roster.csv`.

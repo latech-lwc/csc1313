@@ -1,0 +1,95 @@
+---
+title: The Flask App
+---
+
+## The Flask App - backend.py
+
+Now let's create a file called `backend.py` that will contain the code for our Flask application. This file will simply be a collection of functions that are defined in such a way to handle requests from some frontend application. 
+
+The first thing we need to do in this file is import the various bits of the Flask package that we will use.
+
+Specifically, we will use the following:
+
+1. Flask - the class named Flask that is used to create an instance of a Flask application.
+
+2. jsonify - a function that can take in a dictionary, turn it into the proper JSON format, and then return a flask Response object. The Response object can be returned to the frontend.
+
+3. request - a variable that represents the request from the frontend.
+
+
+```python
+from flask import Flask, jsonify, request
+```
+
+Additionally we will need to import our GameState class.
+
+```python
+# other imports not shown
+from gamestate import GameState
+```
+
+Now that everything is imported, let's look at the structure of the Flask server. We will need the following components:
+
+1. The app itself
+
+2. An endpoint that handles the starting of a game.
+
+3. An endpoint that handles adding another item to the sequence.
+
+4. An endpoint that handles checking whether or not the user provided sequence is correct.
+
+5. A main portion of the file that runs the app.
+
+
+We have outlined this below with some comments that describe each portion. We have also included an additional `test` function so that will let you test if the app is running.
+
+```Python
+
+# create the app
+app = Flask(__name__)
+
+# The app.route decorator allows us to define a url path that will cause a function to execute
+# so, in this case, if we visit domainname/start, or ipaddress/start, then the start function will trigger
+# We also are only going to allow POST requests at this endpoint
+@app.route("/start", methods=["POST"])
+def start():
+    pass 
+
+@app.route("/next", methods=["POST"])
+def next():
+    pass 
+    
+@app.route("/check", methods=["POST"])
+def check():
+    pass
+
+# A test function just to see if hosting is working for us.
+@app.route("/test", methods=["GET"])
+def test():
+    return jsonify({"success": True, "message": "Test works."})
+
+# If we run this file directly, then we want to launch the app.
+if __name__ == "__main__":
+    # configuration for running the app
+    # 0.0.0.0 exposes the app to our local network (campus if you're on campus)
+    # and 8000 is the port
+    # visiting youripaddress:8000/test will trigger the test() function
+    app.run(debug=True, host="0.0.0.0", port="8000")
+```
+
+Let's go over the `app.run()` function. The `host` option let's us specify where we want to host the application. By default, this option is set to 127.0.0.1. This address, 127.0.0.1, represents the machine you're working on and can only be accessed from your machine. That is to say, if someone else visits 127.0.0.1 from their machine, it accesses their machine, not your machine.
+
+Setting the host to 0.0.0.0 will expose the application to our local network. Thus, if you give someone your ip address, they get access to the app. When we run the backend.py file, Flask will display your ip address in the terminal for you to share it with a classmate, or someone else on your machine.
+
+The port will come after the ip address. By default, flask sets this value to 5000, but we have found that some machines already use 5000 for other services, thus we have changed it to 8000.
+
+Ultimately, if your ip on your network is 192.168.68.64, then you will visit 192.168.68.64:8000/test to test if the app is working.
+
+Once you have the code above in the backend.py file, run `python backend.py`. It should give you the ipaddress of where it is hosted. 
+
+```sh
+# Example output after running python backend.py
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.68.64:8000
+```

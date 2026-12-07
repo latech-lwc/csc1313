@@ -1,0 +1,19 @@
+---
+title: Simon Flask
+---
+
+[01 Introduction](01 Introduction.qmd)
+
+[02 Setting Up](02 Setting Up.qmd)
+
+[03 Game State](03 Game State.qmd)
+
+[04 The Flask App](04 The Flask App.qmd)
+
+[05 The Endpoints](05 The Endpoints.qmd)
+
+[06 The Frontend](06 The Frontend.qmd)
+
+[07 Frontend Functions](07 Frontend Functions.qmd)
+
+[08 Assignment](08 Assignment.qmd)

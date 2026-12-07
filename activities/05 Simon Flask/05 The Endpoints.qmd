@@ -1,0 +1,95 @@
+---
+title: The Endpoints
+---
+
+## Filling in the Endpoints
+
+Let's fill in each function. We begin with the `start` function. For the start function, we want it to create a GameState object and add a welcome message to it. Next, have it add two colors to the sequence to begin with, and then create a response from the gamestate object that we can then return to the client that requested the data. Note that the `jsonify()` function provided by flask, can take in a dictionary and turn it into a flask Response object.
+
+<details>
+<summary>Click to reveal a solution to the start function</summary>
+
+```python
+@app.route("/start", methods=["POST"])
+def start():
+    """Start a new game."""
+    new_game = GameState()
+    
+    # give it a message
+    new_game.message = "Welcome to Simon"
+    
+    # add two colors to begin with
+    new_game.add_color()
+    new_game.add_color()
+    
+    # return the response
+    response = jsonify(new_game.to_dict())
+    
+    return response
+```
+
+</details>
+
+Now we look at the function `next()`. This function expects that the body of the request contains a sequence in it already. It will create a gamestate object from the body (represented as request.json), add a color to the sequence, set a message stating it added the color, create a response using `jsonify()` and then return the response.
+
+
+Upon completion, this function might look as follows:
+
+<details>
+<summary>Click to reveal a solution to the next function</summary>
+
+```python
+@app.route("/next", methods=["POST"])
+def next():
+    """Add a value to the sequence
+    
+    Expected Request:
+    {
+        "sequence": list[str]
+    }
+    """
+
+    # create a GameState object from the request data
+    game_state = GameState.from_dict(request.json) # request.json represents the body of the POST request
+    game_state.add_color() 
+    game_state.message = "Added a color."
+    
+    # create the response 
+    response = jsonify(game_state.to_dict())
+    
+    return response
+```
+
+</details>
+
+The last function we need to fill out is the `check()` function. This function will expect that the body in the request contains both the correct `sequence` and the `user_input`. It will first create a gamestate object, then check if the user input sequence matches the correct sequence. If it does match, set the state's `correct` flag to True and provide a congratulatory message. If not then set the `correct` flag to false and let the user know they were wrong by setting an appropriate message. In either situation, be sure to `jsonify()` the game state before returning it.
+
+Once completed, it may look like the following function:
+
+<details>
+<summary>Click to reveal a solution to the check function</summary>
+
+```python
+@app.route("/check", methods=["POST"])
+def check():
+    """Check if the user's sequence is valid
+    
+    Expected Request Body:
+    {
+        "sequence": list[str]
+        "user_input": list[str]
+    }
+    """
+    game_state = GameState.from_dict(request.json)
+    if game_state.user_input == game_state.sequence:
+        game_state.message = "Congrats! The sequence matches"
+        game_state.correct = True
+        return jsonify(game_state.to_dict())
+    else:
+        game_state.message = "The sequence did not match."
+        game_state.correct = False
+        return jsonify(game_state.to_dict())
+
+```
+
+</details>

@@ -1,0 +1,87 @@
+---
+title: The Frontend
+---
+
+## The Frontend
+
+The frontend is a simple python script that is meant to access the backend. Create a file called frontend.py to hold the frontend. Inside this file, we will create a class called `Simon`, add a function for each portion of the game and then run the game at the end of the file. An outline is provided below.
+
+
+```python
+import requests # pip install requests
+import time
+
+class Simon():
+    
+    IP_ADDR = "127.0.0.1"    # Replace with the ip address of the machine running the backend
+    API_URL = "http://{IP_ADDR}:8000" 
+
+    def __init__(self):
+        self.message = ""
+        self.sequence = []
+        self.user_input = []
+        
+    def start_game(self):
+        """Start a new game."""
+
+    def get_next_sequence(self):
+        """Fetches the next sequence from the API."""
+
+    def check_user_input(self):
+        """Sends user input to the API for validation."""
+    
+
+    def get_user_input(self):
+        """Prompts the user for input to construct a sequence."""
+       
+    def play(self):
+        """Main game loop."""
+
+if __name__ == "__main__":
+    s = Simon()
+    s.play()
+```
+
+Let's break down the different portions of this template.
+
+You'll notice we have imported the `requests` library. This will be used to make http requests to our backend server. We have also imported the `time` library. This is to provide small pauses in the program execution to make it slightly more user friendly.
+
+From there, we have created a class called Simon to represent the game. Within the Simon class, there is a method corresponding to each endpoint on the backend (that is, start, next, and check). There are two additional functions called `get_user_input()` and `play()`. Get user input will be used to prompt the user for the sequence, and play will be used as the main loop of the game.
+
+Let's first put together the main loop of the game so we can get an idea of how the game will run. 
+
+First, we will ask the backend to start the game. Then, we will repeat the following process until we lose:
+
+1. get the next item from the backend
+
+2. Ask the user to repeat it back
+
+3. Ask the backend to check if it is correct
+
+4. If it is correct, keep going
+
+5. If it is not correct stop.
+
+Within all of that, we should also be printing any messages that the backend may be passing to us.
+
+The main loop may look similar to the following once it has been implemented.
+
+```python
+
+    def play(self):
+        """Main game loop."""
+        self.start_game()
+         
+        while True:
+            self.get_next_sequence()
+            self.get_user_input()
+            response_data = self.check_user_input()
+
+            is_correct = response_data.get("correct")
+            message = response_data.get("message")
+            print(message)
+            if is_correct:
+                time.sleep(0.5)
+            else:
+                break
+```

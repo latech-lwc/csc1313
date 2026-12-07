@@ -1,0 +1,42 @@
+---
+title: Setup and LEDs
+---
+
+## The Template
+
+Download the template: [client-TEMPLATE.py](files/client-TEMPLATE.py). Several functions are empty and are marked with comments describing what they should do. Let's walk through it from top to bottom.
+
+## The Settings
+
+Near the top are the values you must fill in before running the program. Your instructor will give you the server's address and port (they are also shown on the projector). `NAME` is what the scoreboard shows (20 characters at most), and `ID` lets your instructor confirm that it's really you.
+
+```python
+IP = ""         # the server's IP address (text), e.g. "192.168.1.100"
+PORT = 5000     # the server's port (a number, NOT in quotes)
+ID = ""         # your 8-digit student ID (text)
+NAME = ""       # your name, as shown on the scoreboard (text)
+```
+
+`IP`, `ID`, and `NAME` are text, so keep their quotation marks. Stored as a number, an ID that starts with 0 would lose that digit. `PORT` is a number, so it has no quotation marks.
+
+## Setting Up the Pins
+
+The pins are kept in two lists that line up: `choices` holds the four switch pins in order (A, B, C, D), and `answers` holds the letter for each. So `choices[2]` is the pin for switch C, and `answers[2]` is `"C"`.
+
+Because `choices` is a list, a single `GPIO.setup` call sets up all four switches:
+
+```python
+def setupGPIO():
+    GPIO.setmode(GPIO.BCM)
+    GPIO.setup(choices, GPIO.IN, pull_up_down=GPIO.PUD_DOWN)
+    GPIO.setup(correctLED, GPIO.OUT)
+    GPIO.setup(wrongLED, GPIO.OUT)
+```
+
+Later, the main loop checks each switch with `GPIO.input(choice)`, which reads HIGH while that switch is held down. After a press, the loop pauses for one second with `sleep(1)`, so that a single press isn't read many times over.
+
+## Lighting the LEDs
+
+The function `showResult(result)` lights the green LED for `"CORRECT"`, the red LED for `"WRONG"` or `"NONE"`, and turns both off for anything else (such as `""`).
+
+Fill in `setupGPIO` and `showResult` now. A good way to test them before involving the network is to temporarily call `showResult("CORRECT")` and `showResult("WRONG")` from the main section and confirm that the right LED lights.

@@ -1,0 +1,19 @@
+---
+title: Homework
+---
+
+## Homework: Pi-hoot...Reloaded
+
+Complete the template so that your clicker joins the quiz, answers questions, and shows its results. You are to submit your Python source code only (as a `.py` file) through the upload facility on the web site.
+
+## Extensions
+
+If you finish early, try one of these extensions:
+
+- When the `GAMEOVER` message arrives, blink the green LED once for each place in your final rank (three blinks for third place).
+
+- Nothing on the clicker shows that a question is open. Blink the green and red LEDs together when a `QUESTION` message arrives.
+
+- If the connection is lost, wait two seconds and reconnect automatically instead of ending the program. Send `JOIN` with your student ID and name again; the server keeps your score.
+
+- Suppose students could change their answer until the question closes. What would have to change in the protocol, the server, and your client?

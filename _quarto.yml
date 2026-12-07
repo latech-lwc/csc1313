@@ -164,8 +164,44 @@ website:
                 href: "activities/03 The Reckoner/04 Expression Evaluation.qmd" 
               - text: Homework
                 href: "activities/03 The Reckoner/05 Homework.qmd" 
-      #     - text: Simon with Flask
-      #       href: "activities/01 Simon Flask/index.qmd"
+          - text: Pihoot
+            href: "activities/04 Pihoot/index.qmd"
+            contents:
+              - text: Introduction
+                href: "activities/04 Pihoot/01 Introduction.qmd"
+              - text: Clients and Servers
+                href: "activities/04 Pihoot/02 Clients and Servers.qmd"
+              - text: The Protocol
+                href: "activities/04 Pihoot/03 The Protocol.qmd"
+              - text: The Circuit
+                href: "activities/04 Pihoot/04 The Circuit.qmd"
+              - text: Setup and LEDs
+                href: "activities/04 Pihoot/05 Setup and LEDs.qmd"
+              - text: Talking to the Server
+                href: "activities/04 Pihoot/06 Talking to the Server.qmd"
+              - text: The Main Loop
+                href: "activities/04 Pihoot/07 The Main Loop.qmd"
+              - text: Homework
+                href: "activities/04 Pihoot/08 Homework.qmd"
+          - text: Simon with Flask
+            href: "activities/05 Simon Flask/index.qmd"
+            contents:
+              - text: Introduction
+                href: "activities/05 Simon Flask/01 Introduction.qmd"
+              - text: Setting Up
+                href: "activities/05 Simon Flask/02 Setting Up.qmd"
+              - text: Game State
+                href: "activities/05 Simon Flask/03 Game State.qmd"
+              - text: The Flask App
+                href: "activities/05 Simon Flask/04 The Flask App.qmd"
+              - text: The Endpoints
+                href: "activities/05 Simon Flask/05 The Endpoints.qmd"
+              - text: The Frontend
+                href: "activities/05 Simon Flask/06 The Frontend.qmd"
+              - text: Frontend Functions
+                href: "activities/05 Simon Flask/07 Frontend Functions.qmd"
+              - text: Assignment
+                href: "activities/05 Simon Flask/08 Assignment.qmd"
 
 
 

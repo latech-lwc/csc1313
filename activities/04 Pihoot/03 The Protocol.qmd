@@ -1,0 +1,32 @@
+---
+title: The Protocol
+---
+
+## The Protocol
+
+A **protocol** is the set of rules both sides agree on: which messages exist, what they mean, and in what order they may be sent. Your client must follow the quiz protocol exactly, or the server will not understand it. Every message is a single line of text: a command word in capital letters, sometimes followed by a value, and always ending with `"\n"`.
+
+| Message | Sent by | Meaning | Example |
+|---|---|---|---|
+| `JOIN <student id> <name>` | client | Joins the quiz with your 8-digit student ID, a space, and your name (which may contain spaces). This must be your first message. | `JOIN 12345678 Ada Lovelace` |
+| `ANSWER <letter>` | client | Submits an answer (A, B, C, or D) to the open question. | `ANSWER C` |
+| `WELCOME <name>` | server | Your `JOIN` was accepted. | `WELCOME Ada Lovelace` |
+| `QUESTION <number>` | server | A question is now open; choose and submit an answer. | `QUESTION 3` |
+| `GOT <letter>` | server | Your answer was recorded. | `GOT C` |
+| `RESULT <result> <score>` | server | The question closed. The result is `CORRECT`, `WRONG`, or `NONE` (no answer). | `RESULT CORRECT 1850` |
+| `GAMEOVER <rank> <score>` | server | The quiz is finished. | `GAMEOVER 2 5120` |
+| `ERROR <explanation>` | server | Something you sent was not understood. Read the explanation! | `ERROR no question is open right now` |
+
+## Scoring and Privacy
+
+Notice that the question itself is never sent to your RPi. The question and its choices appear only on the projector, so your clicker just needs to know *when* a question is open.
+
+Only your first answer to each question counts. The projector shows only your name. Your student ID never appears on screen: your instructor uses it to confirm who you are, and the results file records every answer under it.
+
+A correct answer is worth 1000 points if submitted instantly, sliding down to 500 points at the buzzer.
+
+## A Whole Game
+
+Here's a whole game from your RPi's point of view. Your RPi sends only the two highlighted messages; everything else comes from the server:
+
+![A sequence diagram between the RPi client and the instructor's server. The client sends JOIN and the server replies WELCOME. Then, for each question, the server sends QUESTION, the client sends ANSWER after a switch press, and the server replies GOT and then RESULT. After the last question the server sends GAMEOVER.](images/protocol-diagram.png){fig-align="center"}

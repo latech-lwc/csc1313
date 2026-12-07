@@ -1,0 +1,16 @@
+---
+title: Assignment
+---
+
+## Assignment
+
+The assignment corresponding to this activity is to create your own Flask based API with at least 5 endpoints. 
+Provided a cohesive theme surrounding your API. You are open to choose the theme of the data. 
+
+For example, if you wanted to do it themed after Harry Potter, you might have an endpoints that returns information about the characters in Harry Potter, or an endpoint that return information about the different books.
+
+There should be at least 5 endpoints that return json formatted data that support GET requests.
+
+You are welcome to include additional endpoints.
+
+Your submission should contain at least 1 file, the window into the application (for the example above, it was the backend.py file).

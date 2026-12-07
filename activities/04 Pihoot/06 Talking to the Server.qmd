@@ -1,0 +1,49 @@
+---
+title: Talking to the Server
+---
+
+## Connecting
+
+The `connect` function must create a TCP socket and connect it to `IP` and `PORT`. Look back at the example in [Clients and Servers](02 Clients and Servers.qmd). The function should then add one more line:
+
+```python
+sock.settimeout(0.05)
+```
+
+Normally, `recv()` waits until data arrives, possibly forever. While it waits, nobody checks the switches! With a timeout, `recv()` waits at most 0.05 seconds and then gives up, so the program can go back to checking the switches.
+
+Finally, the function should return the socket.
+
+## Sending
+
+The `sendMessage(sock, message)` function must send one message to the server. Remember the two rules from earlier: every message ends with `"\n"`, and sockets send bytes, not text.
+
+## Receiving
+
+The `receiveMessages(sock)` function must return a list of the complete messages that have arrived (often an empty list). Because TCP may split or combine messages, the function keeps any incomplete piece in a variable called `buffer` until the rest of it arrives:
+
+```python
+# add the new text to anything left over from last time
+buffer += data.decode()
+# split into lines; the last piece has no "\n" yet, so keep it
+lines = buffer.split("\n")
+buffer = lines.pop()
+```
+
+For example, if `buffer` holds `"GOT C\nRESULT COR"`, then `split` produces `["GOT C", "RESULT COR"]`. The `pop()` removes the last piece, `"RESULT COR"`, and it waits in `buffer` for the rest of its line. The complete message `"GOT C"` is returned.
+
+The function must also handle two special situations from `recv()`:
+
+- If nothing arrives within the 0.05 second timeout, `recv()` raises a `socket.timeout` error. Catch it and return an empty list.
+
+- If `recv()` returns zero bytes (`b""`), the server has closed the connection. Raise a `ConnectionError`.
+
+::: {.callout-warning}
+Write `except socket.timeout:` and not `except sock.timeout:`. Here `sock` is your socket, and its timeout is just the number 0.05. The error belongs to the `socket` module.
+:::
+
+## Joining
+
+After connecting, the program must send the `JOIN` message with your student ID and your name. Check the [protocol table](03 The Protocol.qmd) for its exact format.
+
+Until you have sent `JOIN`, the server will ignore you. Once it works, your name appears on the projector within a second, and your console shows `received: WELCOME` followed by your name.

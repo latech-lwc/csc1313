@@ -1,0 +1,53 @@
+---
+title: Introduction
+---
+
+## Introduction
+
+In this activity, you will implement a network-based quiz clicker using LEDs, resistors, and push-button switches. Your instructor will display a multiple-choice question on the projector. The four switches represent the possible answers (A, B, C, and D). When a switch is pressed, your RPi sends the corresponding answer to your instructor's computer. Once the question closes, the computer sends back the result, and your program turns on the appropriate LED.
+
+Recall that the programs in the previous activities used GPIO pins to read switches and control LEDs. In this activity, we will use these same components, but we will also send and receive information over a network. That is, your RPi will act as a **client**, and your instructor's computer will act as a **server**.
+
+## What You Will Need
+
+- Raspberry Pi with power adapter
+
+- LCD touchscreen
+
+- Keyboard and mouse
+
+- Breadboard
+
+- GPIO interface board with ribbon cable
+
+- A network connection to the classroom network (your instructor will tell you which one)
+
+- LEDs, resistors, switches, and jumper wires provided in your kit
+
+Regarding the electronic components, you will need the following:
+
+- 1x green LED (it lights when your answer is correct)
+
+- 1x red LED (it lights when your answer is wrong)
+
+- 4x push-button switches
+
+- 2x 220 $\Omega$ resistors
+
+- about 12 jumper wires
+
+## The Plan
+
+Here is the order in which we will build the clicker:
+
+1. Learn how a client and a server communicate.
+
+2. Learn the rules (the *protocol*) that your clicker must follow.
+
+3. Build the circuit.
+
+4. Write the code to control the switches and LEDs.
+
+5. Write the code to talk to the server.
+
+6. Put it all together in the main loop.

@@ -1,0 +1,45 @@
+---
+title: Clients and Servers
+---
+
+## Clients and Servers
+
+Two programs talking over a network almost always play two different roles. The **server** starts first and waits for others to contact it. The **client** starts the conversation by connecting to the server. A phone call works the same way: a business (the server) waits by its phone, and a customer (the client) dials its number. In this activity, your instructor's computer is the server and every RPi in the room is a client.
+
+## IP Addresses and Ports
+
+To dial, the client needs two pieces of information:
+
+- The server's **IP address** identifies a computer on the network (for example, `192.168.1.100`). Think of it as a building's street address.
+
+- The **port** identifies one program on that computer (for example, `5000`). Think of it as an apartment number in the building. A computer can run many network programs at once, and each one listens on its own port.
+
+## Sockets
+
+In Python, a connection is made through a **socket**, which represents your end of the conversation. Here's how a client creates a socket and connects to a server at `10.0.0.5`, port `8080`:
+
+```python
+import socket
+
+# AF_INET means IPv4 addresses; SOCK_STREAM means TCP
+sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+sock.connect(("10.0.0.5", 8080))
+```
+
+Note the double parentheses: `connect` takes a single parameter, which is a pair (a tuple) holding the address and the port.
+
+## TCP and Newlines
+
+We use **TCP** (Transmission Control Protocol), the same protocol that carries web pages and email. TCP guarantees that the bytes you send arrive complete and in order. It does *not* keep your messages separate, though. It delivers a continuous stream of bytes, like water through a pipe. Two messages sent quickly may arrive in a single `recv()`, and one message may be split across two.
+
+So, both sides agree on a rule: every message ends with a newline character, `"\n"`. The receiver collects bytes until it sees a newline and then knows it has a complete message.
+
+## Bytes vs. Text
+
+One more detail: sockets send and receive **bytes**, not text. The `encode()` method turns a string into bytes before sending, and `decode()` turns received bytes back into a string:
+
+```python
+sock.sendall("HELLO\n".encode())     # text -> bytes, then send
+data = sock.recv(1024)                # receive up to 1024 bytes
+text = data.decode()                  # bytes -> text
+```

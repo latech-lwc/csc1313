@@ -1,0 +1,54 @@
+# Pi-hoot questions
+# Each question: a Q: line, two to four choices (A: through D:), and an ANSWER: line.
+# Blank lines and lines starting with # are ignored.
+
+Q: What is 1 + 1 in binary?
+A: 10
+B: 11
+C: 2
+D: 01
+ANSWER: A
+
+Q: In a half adder, which gate produces the sum bit S?
+A: AND
+B: OR
+C: XOR
+D: NOT
+ANSWER: C
+
+Q: What does a pull-down resistor make an input pin read when its switch is NOT pressed?
+A: HIGH
+B: LOW
+C: It floats randomly
+ANSWER: B
+
+Q: Which program waits for connections: the client or the server?
+A: The client
+B: The server
+ANSWER: B
+
+Q: An IP address identifies a computer. What dictates which "door/gate" to go through on a computer once you have the IP address?
+A: The MAC address
+B: The port number
+C: The host name
+D: The GPIO pin
+ANSWER: B
+
+Q: Every message in our quiz protocol ends with which character?
+A: A space
+B: A comma
+C: A period
+D: A newline (\n)
+ANSWER: D
+
+Q: TCP guarantees that bytes arrive...
+A: As fast as possible, in any order
+B: In order, without gaps
+C: Exactly one message per recv() call
+D: Only on the same Wi-Fi network
+ANSWER: B
+
+Q: Did you complete the course evaluations?
+A: YES
+B: I WILL
+ANSWER: A

@@ -1,0 +1,109 @@
+---
+title: Frontend Functions
+---
+
+## Frontend Functions
+
+Now let's implement the `start_game` function. The `start_game` function should make a post request to the backend. Recall that the `start` endpoint for the backend doesn't expect a body or any data to come with it. It will return some data with a message and sequence for us to store and output. After we make the request, we will want to store the sequence in our instance variable and print the message.
+
+
+```python
+    def start_game(self):
+        """Starts a new game."""
+
+        # make the post request, get a response
+        response = requests.post(f"{Simon.API_URL}/start") 
+
+        # extract the data as a dictionary (response_data is a dictionary)
+        response_data = response.json()        
+
+        # get the value attached to the "message" key, or use an empty string as backup if "message" doesn't exist.            
+        message = response_data.get("message", "")     
+
+        # get the value attached to the "sequence" key, or use an empty list as backup if "sequence" doesn't exist
+        self.sequence = response_data.get("sequence", [])   
+
+        # print the message
+        print(message)
+```
+
+We continue by looking at the `get_next_sequence()` function. This function will do the following:
+
+1. construct the body expected by the backend endpoint for /next
+2. make a post request with the appropriate body
+3. store the returned sequence and print out each value in the sequence
+
+Once completed it may appear as follows:
+
+```python
+
+    def get_next_sequence(self):
+        """Fetch the next sequence from the API."""
+        # construct the body
+        body = {
+            "sequence": self.sequence
+        }
+
+        # attach the body to the request using the json parameter
+        response = requests.post(f"{Simon.API_URL}/next", json=body)
+
+        # get the response from the backend as a dictionary
+        response_data = response.json()
+
+        # store it 
+        self.sequence = response_data.get("sequence")
+
+        # output the sequence
+        print("The sequence is: ")
+        for color in self.sequence:
+            print(color)
+            time.sleep(1)  # delay for effect
+        print("\nYour turn!")
+    
+```
+
+The next function we should build out is the `get_user_input()` function. This function will do the following:
+
+1. Ensure the user_input instance variable is an empty list.
+2. Prompt the user for a color the appropriate number of times (i.e the length of the correct sequence)
+
+When prompting, be sure to remove any excessive whitespace before and after their input along with lowercasing their input since these will be compared against lowercased words on the backend.
+
+An implementation of such a function may look as follows. 
+
+```python
+    def get_user_input(self):
+        """Gets user input for the sequence."""
+        self.user_input = []
+        for i in range(len(self.sequence)):
+            color = input(f"Enter color {i+1}: ").strip().lower()
+            self.user_input.append(color)
+```
+
+The last function we need to build out is the `check_user_input()` function. This function will be responsible for building the appropriate body to send with the request to the backend, then making the request, and then returning the response data (as a dictionary) to the calling statement.
+
+Implementation may look as follows:
+
+```python
+
+    def check_user_input(self):
+        """Send user input to the API for validation."""
+        # create the body
+        body = {
+            "sequence": self.sequence,
+            "user_input": self.user_input
+        }
+
+        # make the request with the body
+        response = requests.post(f"{Simon.API_URL}/check", json=body)
+
+        # convert the response data to a python dictionary
+        response_data = response.json()
+
+        # return to the calling statement
+        return response_data
+
+```
+
+
+At this point your frontend and backend files should be tested.

@@ -1,0 +1,38 @@
+---
+title: The Circuit
+---
+
+## The Circuit
+
+The clicker uses four push-button switches as inputs and two LEDs as outputs. Implement the following circuit:
+
+![A circuit diagram. Four push-button switches connect the +3.3V rail to inputs 17/P0, 18/P1, 27/P2, and 22/P3. A green LED with a resistor to ground connects to output 26/P25, and a red LED with a resistor to ground connects to output 12/P26.](images/circuit.png){fig-align="center"}
+
+The pins for both GPIO interface boards are as follows:
+
+| Component | Green board (BCM) | Black board | Purpose |
+|---|:-:|:-:|---|
+| Switch A | GP17 | P0 | Answers A |
+| Switch B | GP18 | P1 | Answers B |
+| Switch C | GP27 | P2 | Answers C |
+| Switch D | GP22 | P3 | Answers D |
+| Green LED | GP26 | P25 | Lit when your answer was correct |
+| Red LED | GP12 | P26 | Lit when your answer was wrong (or missing) |
+
+## Layout
+
+Here's one way to layout this circuit:
+
+![A breadboard layout of the clicker circuit.](images/breadboard-layout.png){fig-align="center"}
+
+Wire each switch exactly as you did in the half adder: one side connects to +3.3V, and the other side connects to its input pin. The program sets up these pins with pull-down resistors, so each reads LOW until its switch is pressed. You will not need the red feedback LEDs on the switches this time.
+
+::: {.callout-note}
+The power rails along the top and bottom of the breadboard are split in the middle. If your switches connect to the right half of the +3.3V rail, bridge the two halves with a jumper wire (just as the GND rail is bridged at the top of the layout above).
+:::
+
+Wire each LED exactly as you did in the 8-bit adder: the GPIO pin connects to the anode (the longer positive side), and the cathode connects through a 220 $\Omega$ resistor to GND. All six pins come from the 8-bit adder circuit: the switches use the pins of its first four LEDs, and the green and red LEDs use the pins of its fifth and sixth.
+
+::: {.callout-warning}
+As always, pay close attention to polarity. An LED inserted backwards will never light, no matter how correct your code is.
+:::

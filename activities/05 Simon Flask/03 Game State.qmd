@@ -1,0 +1,99 @@
+---
+title: Game State
+---
+
+## Game State - gamestate.py
+
+First, let's create a file called `gamestate.py`. This file will contain a single class that will represent the state of the game at any given moment. Since we are not using a database in this lesson, the state of the game will be passed back and forth to/from the frontend.
+
+In `gamestate.py`, create the a class called GameState and the constructor.
+
+The constructor won't take in any arguments, but it will be used to initialize 4 instance variables:
+
+    1. `sequence` - a representation of the correct sequence of colors. `sequence` should be initialized as an empty list.
+
+    2. `user_input` - a representation of the input provided by a user (from the frontend). `user_input` should be initialized as an empty list.
+
+    3. `message` - a message that can accompany the responses to the requests from the frontend. `message` should be initilized as an empty string.
+
+    4. `correct` - a boolean that will indicate if the user was correct or not when they request that their input is checked. This should be initialized to false.
+
+After creating the constructor, add a class variable as a list that holds the 4 possible colors in the game: red, blue, green and yellow.
+
+Once complete, it may look something like this.
+
+```python
+class GameState:
+    """A class to represent the current state of the game"""
+    
+    COLORS = ["red", "blue", "green", "yellow"]
+    
+    def __init__(self):
+        self.sequence = []      # the sequence the user needs to imitate
+        self.user_input = []    # the sequence provided by the user
+        self.message = ""       # a message for the frontend
+        self.correct = False    # an indicator for if the user_input matched the sequence
+```
+
+Now, let's create a function that can be used to turn the game state into something that can more easily be used when handling the transmission of the data to the front end. That is, we want to convert the game state into a dictionary that we can later plug into the Flask `jsonify` function.
+
+Let's name the function `to_dictionary` to be clear about what it does. Additionally, this function should simply take each instance variable, place it in a dictionary where the key matches the name of the variable, and then return the dictionary.
+
+Once complete, your `to_dictionary` function may look like the following:
+
+```python
+    # other portions of the GameState class not shown
+
+    def to_dictionary(self):
+        """A function that turns the game state 
+        into a dictionary
+        """
+        # The game state as a dictionary
+        data = {
+            "message": self.message,     
+            "sequence": self.sequence, 
+            "user_input": self.user_input,
+            "correct": self.correct,
+        }
+    
+        return data
+
+```
+
+It would also be convenient to have a function that takes in a dictionary and converts it into a GameState object for use to use in our code. Let's create a function called `from_dictionary` that will do just that. Since this function isn't going to be operating on an instance of GameState being passed into it, but instead create an instance and return it, we will make it a *static method*. In python, a **static method** is a method that belongs to a class that doesn't implicitly take in a reference to the object it is called on, that is we don't use `self` as an argument. We can use the `@staticmethod` decorator to make a method a staticmethod.
+
+A completed version of the `from_dictionary` method may be as follows:
+
+
+```python
+    # other portions of the GameState class not shown
+
+    @staticmethod 
+    def from_dictionary(dict_) -> 'GameState':
+        """A function that takes a dictionary representation of the Game
+        and creates a GameState object"""
+        
+        # create a GameState object
+        game_state = GameState()
+        
+        # set the appropriate values, or set them to the defined preset
+        game_state.sequence = dict_.get("sequence", [])
+        game_state.user_input = dict_.get("user_input", [])
+        
+        # return the newly created object
+        return game_state
+
+
+```
+
+One final function for our GameState class is a function that appends a new color to the `sequence` instance variable. It should choose a color randomly from the list of colors provided as a class variable.
+
+```python
+    # other portions of the GameState class not shown
+
+    def add_color(self):
+        self.sequence.append(choice(GameState.COLORS))  # don't forget to import choice from the random library
+
+```
+
+Note that the above function as written will require that you add the `from random import choice` import to the top of the `gamestate.py` file.
