@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How Pihoot works</title>
+  <desc id="d">The instructor's computer shows a question on the projector and sends QUESTION to each RPi. The student presses a switch A to D and the RPi sends ANSWER to the server. The server replies with RESULT and the RPi lights a green LED if correct or a red LED if wrong.</desc>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fd1"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+  </defs>
+  <rect width="800" height="460" rx="12" fill="#ffffff"/>
+
+  <!-- projector screen -->
+  <rect x="220" y="14" width="360" height="140" rx="8" fill="#1e2a3a"/>
+  <text x="400" y="42" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">What is 1 + 1 in binary?</text>
+  <g font-size="14" fill="#fff">
+    <rect x="240" y="56" width="150" height="34" rx="5" fill="#d9534f"/><text x="252" y="78">A  1</text>
+    <rect x="410" y="56" width="150" height="34" rx="5" fill="#2e86de"/><text x="422" y="78">B  10</text>
+    <rect x="240" y="100" width="150" height="34" rx="5" fill="#e0a800"/><text x="252" y="122">C  11</text>
+    <rect x="410" y="100" width="150" height="34" rx="5" fill="#28a745"/><text x="422" y="122">D  100</text>
+  </g>
+  <text x="400" y="172" text-anchor="middle" font-size="12" fill="#555" font-style="italic">Classroom Projector</text>
+
+  <!-- server -->
+  <rect x="30" y="215" width="210" height="90" rx="10" fill="#f5f5f5" stroke="#666" stroke-width="2"/>
+  <text x="135" y="250" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">Instructor's Computer</text>
+  <text x="135" y="272" text-anchor="middle" font-size="13" fill="#555">server</text>
+  <line x1="135" y1="215" x2="135" y2="160" stroke="#777" stroke-width="2"/>
+  <line x1="135" y1="160" x2="215" y2="120" stroke="#777" stroke-width="2" marker-end="url(#g)"/>
+
+  <!-- RPi -->
+  <rect x="470" y="215" width="300" height="225" rx="10" fill="#e8f1fc" stroke="#1f6fd1" stroke-width="2"/>
+  <text x="620" y="243" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">Your RPi (client)</text>
+
+  <g stroke="#333" stroke-width="1.5" fill="#fff">
+    <circle cx="520" cy="300" r="22"/><circle cx="580" cy="300" r="22"/>
+    <circle cx="640" cy="300" r="22"/><circle cx="700" cy="300" r="22"/>
+  </g>
+  <g text-anchor="middle" font-size="16" font-weight="bold" fill="#111">
+    <text x="520" y="306">A</text><text x="580" y="306">B</text><text x="640" y="306">C</text><text x="700" y="306">D</text>
+  </g>
+  <text x="610" y="342" text-anchor="middle" font-size="12" fill="#555">4 push-button switches</text>
+
+  <circle cx="570" cy="385" r="16" fill="#28a745" stroke="#1b7a31" stroke-width="2"/>
+  <circle cx="670" cy="385" r="16" fill="#d9534f" stroke="#a02622" stroke-width="2"/>
+  <text x="570" y="418" text-anchor="middle" font-size="12" fill="#555">green: correct</text>
+  <text x="670" y="418" text-anchor="middle" font-size="12" fill="#555">red: wrong</text>
+
+  <!-- messages server -> RPi (top) and RPi -> server -->
+  <g fill="none" stroke-width="2.5">
+    <path d="M240,235 L470,235" stroke="#777" marker-end="url(#g)"/>
+    <path d="M470,268 L240,268" stroke="#1f6fd1" marker-end="url(#b)"/>
+    <path d="M240,295 L470,355" stroke="#777" marker-end="url(#g)" stroke-width="0"/>
+  </g>
+  <text x="355" y="227" text-anchor="middle" font-size="13" fill="#555"><tspan font-weight="bold">1</tspan>  QUESTION 1</text>
+  <text x="355" y="286" text-anchor="middle" font-size="13" fill="#1f6fd1"><tspan font-weight="bold">2</tspan>  ANSWER B</text>
+
+  <path d="M240,300 L470,380" fill="none" stroke="#777" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="318" y="360" text-anchor="middle" font-size="13" fill="#555" transform="rotate(19 318 360)"><tspan font-weight="bold">3</tspan>  RESULT CORRECT</text>
+
+  <!-- step captions -->
+  <g font-size="12" fill="#555">
+    <text x="30" y="345">1. The question opens on the projector.</text>
+    <text x="30" y="365">2. You press a switch; your RPi</text>
+    <text x="30" y="381">    sends your answer.</text>
+    <text x="30" y="401">3. The server scores it and tells</text>
+    <text x="30" y="417">    your RPi, which lights an LED.</text>
+  </g>
+</svg>

@@ -4,10 +4,12 @@ title: The Frontend
 
 ## The Frontend
 
-The frontend is a simple python script that is meant to access the backend. Create a file called frontend.py to hold the frontend. Inside this file, we will create a class called `Simon`, add a function for each portion of the game and then run the game at the end of the file. An outline is provided below.
+The frontend is a simple python script that is meant to access the backend. It plays the same role as `client.py` did in Pihoot: it connects to a server at an IP address and port, sends requests, and reacts to the responses. The big difference is that the `requests` library handles the sockets, bytes, and newlines for us.
 
+Create a file called `frontend.py` to hold the frontend. Inside this file, we will create a class called `Simon`, add a function for each portion of the game and then run the game at the end of the file. An outline is provided below. Copy it into `frontend.py`.
 
 ```python
+# frontend.py
 import requests # pip install requests
 import time
 
@@ -46,9 +48,13 @@ Let's break down the different portions of this template.
 
 You'll notice we have imported the `requests` library. This will be used to make http requests to our backend server. We have also imported the `time` library. This is to provide small pauses in the program execution to make it slightly more user friendly.
 
+`IP_ADDR` is the same idea as the `IP` setting in your Pihoot client. While you work alone, `127.0.0.1` (this same computer) is correct. When your partner is running the backend on their machine, replace it with their IP address.
+
 From there, we have created a class called Simon to represent the game. Within the Simon class, there is a method corresponding to each endpoint on the backend (that is, start, next, and check). There are two additional functions called `get_user_input()` and `play()`. Get user input will be used to prompt the user for the sequence, and play will be used as the main loop of the game.
 
-Let's first put together the main loop of the game so we can get an idea of how the game will run. 
+## Challenge 9: The Main Loop
+
+Let's first put together the main loop of the game so we can get an idea of how the game will run.
 
 First, we will ask the backend to start the game. Then, we will repeat the following process until we lose:
 
@@ -64,10 +70,19 @@ First, we will ask the backend to start the game. Then, we will repeat the follo
 
 Within all of that, we should also be printing any messages that the backend may be passing to us.
 
-The main loop may look similar to the following once it has been implemented.
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 9: Write play()
+
+Complete the `play()` function so that it follows the five steps above, using the other four methods of the class. The `check_user_input()` method will return the response data as a dictionary. Its `"correct"` value tells you whether to keep going, and its `"message"` value should be printed. When the player is right, pause for half a second with `time.sleep(0.5)` before the next round.
+
+You haven't written the other methods yet, so you can't run this one. That's fine: you'll test the whole game at the end of the next chapter.
+:::
+
+<details>
+<summary>Click to reveal a solution to play</summary>
 
 ```python
-
+# frontend.py
     def play(self):
         """Main game loop."""
         self.start_game()
@@ -85,3 +100,5 @@ The main loop may look similar to the following once it has been implemented.
             else:
                 break
 ```
+
+</details>

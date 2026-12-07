@@ -842,6 +842,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#frontend-functions" id="toc-frontend-functions" class="nav-link active" data-scroll-target="#frontend-functions">Frontend Functions</a></li>
+  <li><a href="#challenge-10-start_game" id="toc-challenge-10-start_game" class="nav-link" data-scroll-target="#challenge-10-start_game">Challenge 10: start_game</a></li>
+  <li><a href="#challenge-11-get_next_sequence" id="toc-challenge-11-get_next_sequence" class="nav-link" data-scroll-target="#challenge-11-get_next_sequence">Challenge 11: get_next_sequence</a></li>
+  <li><a href="#challenge-12-get_user_input" id="toc-challenge-12-get_user_input" class="nav-link" data-scroll-target="#challenge-12-get_user_input">Challenge 12: get_user_input</a></li>
+  <li><a href="#challenge-13-check_user_input" id="toc-challenge-13-check_user_input" class="nav-link" data-scroll-target="#challenge-13-check_user_input">Challenge 13: check_user_input</a></li>
+  <li><a href="#play-the-game" id="toc-play-the-game" class="nav-link" data-scroll-target="#play-the-game">Play the Game</a></li>
   </ul>
 </nav>
     </div>
@@ -870,88 +875,251 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="frontend-functions" class="level2">
 <h2 class="anchored" data-anchor-id="frontend-functions">Frontend Functions</h2>
-<p>Now let’s implement the <code>start_game</code> function. The <code>start_game</code> function should make a post request to the backend. Recall that the <code>start</code> endpoint for the backend doesn’t expect a body or any data to come with it. It will return some data with a message and sequence for us to store and output. After we make the request, we will want to store the sequence in our instance variable and print the message.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> start_game(<span class="va">self</span>):</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""Starts a new game."""</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="co"># make the post request, get a response</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        response <span class="op">=</span> requests.post(<span class="ss">f"</span><span class="sc">{</span>Simon<span class="sc">.</span>API_URL<span class="sc">}</span><span class="ss">/start"</span>) </span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="co"># extract the data as a dictionary (response_data is a dictionary)</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        response_data <span class="op">=</span> response.json()        </span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="co"># get the value attached to the "message" key, or use an empty string as backup if "message" doesn't exist.            </span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        message <span class="op">=</span> response_data.get(<span class="st">"message"</span>, <span class="st">""</span>)     </span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="co"># get the value attached to the "sequence" key, or use an empty list as backup if "sequence" doesn't exist</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.sequence <span class="op">=</span> response_data.get(<span class="st">"sequence"</span>, [])   </span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        <span class="co"># print the message</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(message)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>We continue by looking at the <code>get_next_sequence()</code> function. This function will do the following:</p>
+<p>Now let’s implement the four remaining methods one at a time. For each one, make sure your backend is running in a separate terminal. Remember that you can run <code>python backend.py</code> on your own machine and leave <code>IP_ADDR</code> as <code>127.0.0.1</code>.</p>
+</section>
+<section id="challenge-10-start_game" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-10-start_game">Challenge 10: start_game</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 10: Start a new game
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <code>start_game</code> function should make a post request to the backend. Recall that the <code>start</code> endpoint doesn’t expect a body or any data to come with it. It will return some data with a message and sequence for us to store and output. After we make the request, we will want to store the sequence in our instance variable and print the message.</p>
+<p><strong>Hint:</strong> <code>requests.post(url)</code> makes a POST request, and <code>response.json()</code> turns the response body into a dictionary.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to start_game
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># frontend.py</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> start_game(<span class="va">self</span>):</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""Starts a new game."""</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="co"># make the post request, get a response</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        response <span class="op">=</span> requests.post(<span class="ss">f"</span><span class="sc">{</span>Simon<span class="sc">.</span>API_URL<span class="sc">}</span><span class="ss">/start"</span>) </span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="co"># extract the data as a dictionary (response_data is a dictionary)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        response_data <span class="op">=</span> response.json()        </span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="co"># get the value attached to the "message" key, or use an empty string as backup if "message" doesn't exist.            </span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        message <span class="op">=</span> response_data.get(<span class="st">"message"</span>, <span class="st">""</span>)     </span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        <span class="co"># get the value attached to the "sequence" key, or use an empty list as backup if "sequence" doesn't exist</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.sequence <span class="op">=</span> response_data.get(<span class="st">"sequence"</span>, [])   </span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        <span class="co"># print the message</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(message)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: start_game
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>With the backend running, run this from the folder containing <code>frontend.py</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"from frontend import Simon; s = Simon(); s.start_game(); print(s.sequence)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see <code>Welcome to Simon</code> followed by a list of two colors. If you get a <code>ConnectionError</code>, the backend isn’t running or <code>IP_ADDR</code> is wrong. Does that error look familiar from Pihoot?</p>
+</div>
+</div>
+</section>
+<section id="challenge-11-get_next_sequence" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-11-get_next_sequence">Challenge 11: get_next_sequence</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 11: Get the next sequence
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Complete <code>get_next_sequence()</code> so that it:</p>
 <ol type="1">
-<li>construct the body expected by the backend endpoint for /next</li>
-<li>make a post request with the appropriate body</li>
-<li>store the returned sequence and print out each value in the sequence</li>
+<li><p>constructs the body expected by the backend endpoint for <code>/next</code></p></li>
+<li><p>makes a post request with the appropriate body</p></li>
+<li><p>stores the returned sequence and prints out each value in the sequence, pausing for a second after each one for effect</p></li>
 </ol>
-<p>Once completed it may appear as follows:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_next_sequence(<span class="va">self</span>):</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""Fetch the next sequence from the API."""</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="co"># construct the body</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        body <span class="op">=</span> {</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"sequence"</span>: <span class="va">self</span>.sequence</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        }</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="co"># attach the body to the request using the json parameter</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        response <span class="op">=</span> requests.post(<span class="ss">f"</span><span class="sc">{</span>Simon<span class="sc">.</span>API_URL<span class="sc">}</span><span class="ss">/next"</span>, json<span class="op">=</span>body)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="co"># get the response from the backend as a dictionary</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        response_data <span class="op">=</span> response.json()</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        <span class="co"># store it </span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.sequence <span class="op">=</span> response_data.get(<span class="st">"sequence"</span>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>        <span class="co"># output the sequence</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"The sequence is: "</span>)</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> color <span class="kw">in</span> <span class="va">self</span>.sequence:</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(color)</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>            time.sleep(<span class="dv">1</span>)  <span class="co"># delay for effect</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Your turn!"</span>)</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The next function we should build out is the <code>get_user_input()</code> function. This function will do the following:</p>
+<p><strong>Hint:</strong> attach a dictionary as the body of a request with <code>requests.post(url, json=body)</code>.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to get_next_sequence
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># frontend.py</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_next_sequence(<span class="va">self</span>):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""Fetch the next sequence from the API."""</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="co"># construct the body</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        body <span class="op">=</span> {</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"sequence"</span>: <span class="va">self</span>.sequence</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="co"># attach the body to the request using the json parameter</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        response <span class="op">=</span> requests.post(<span class="ss">f"</span><span class="sc">{</span>Simon<span class="sc">.</span>API_URL<span class="sc">}</span><span class="ss">/next"</span>, json<span class="op">=</span>body)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="co"># get the response from the backend as a dictionary</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        response_data <span class="op">=</span> response.json()</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="co"># store it </span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.sequence <span class="op">=</span> response_data.get(<span class="st">"sequence"</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        <span class="co"># output the sequence</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"The sequence is: "</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> color <span class="kw">in</span> <span class="va">self</span>.sequence:</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(color)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>            time.sleep(<span class="dv">1</span>)  <span class="co"># delay for effect</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Your turn!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: get_next_sequence
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"from frontend import Simon; s = Simon(); s.sequence = ['red']; s.get_next_sequence()"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see <code>red</code> followed by a new color, one second apart, and then <code>Your turn!</code>.</p>
+</div>
+</div>
+</section>
+<section id="challenge-12-get_user_input" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-12-get_user_input">Challenge 12: get_user_input</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 12: Get the player’s answer
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Complete <code>get_user_input()</code> so that it:</p>
 <ol type="1">
-<li>Ensure the user_input instance variable is an empty list.</li>
-<li>Prompt the user for a color the appropriate number of times (i.e the length of the correct sequence)</li>
+<li><p>Ensures the <code>user_input</code> instance variable is an empty list.</p></li>
+<li><p>Prompts the user for a color the appropriate number of times (i.e the length of the correct sequence).</p></li>
 </ol>
 <p>When prompting, be sure to remove any excessive whitespace before and after their input along with lowercasing their input since these will be compared against lowercased words on the backend.</p>
-<p>An implementation of such a function may look as follows.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_user_input(<span class="va">self</span>):</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""Gets user input for the sequence."""</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.user_input <span class="op">=</span> []</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(<span class="va">self</span>.sequence)):</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>            color <span class="op">=</span> <span class="bu">input</span>(<span class="ss">f"Enter color </span><span class="sc">{</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">: "</span>).strip().lower()</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.user_input.append(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The last function we need to build out is the <code>check_user_input()</code> function. This function will be responsible for building the appropriate body to send with the request to the backend, then making the request, and then returning the response data (as a dictionary) to the calling statement.</p>
-<p>Implementation may look as follows:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> check_user_input(<span class="va">self</span>):</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""Send user input to the API for validation."""</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="co"># create the body</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        body <span class="op">=</span> {</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"sequence"</span>: <span class="va">self</span>.sequence,</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">"user_input"</span>: <span class="va">self</span>.user_input</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        }</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="co"># make the request with the body</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        response <span class="op">=</span> requests.post(<span class="ss">f"</span><span class="sc">{</span>Simon<span class="sc">.</span>API_URL<span class="sc">}</span><span class="ss">/check"</span>, json<span class="op">=</span>body)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="co"># convert the response data to a python dictionary</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        response_data <span class="op">=</span> response.json()</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        <span class="co"># return to the calling statement</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>At this point your frontend and backend files should be tested.</p>
+<p><strong>Hint:</strong> <code>"  Red ".strip().lower()</code> gives <code>"red"</code>.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to get_user_input
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># frontend.py</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> get_user_input(<span class="va">self</span>):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""Gets user input for the sequence."""</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.user_input <span class="op">=</span> []</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(<span class="va">self</span>.sequence)):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>            color <span class="op">=</span> <span class="bu">input</span>(<span class="ss">f"Enter color </span><span class="sc">{</span>i<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">: "</span>).strip().lower()</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.user_input.append(color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: get_user_input
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"from frontend import Simon; s = Simon(); s.sequence = ['red', 'blue']; s.get_user_input(); print(s.user_input)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Type <code>RED</code> (with extra spaces and capitals) and then <code>blue</code>. The program should print <code>['red', 'blue']</code>.</p>
+</div>
+</div>
+</section>
+<section id="challenge-13-check_user_input" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-13-check_user_input">Challenge 13: check_user_input</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 13: Check the answer
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Complete <code>check_user_input()</code> so that it is responsible for building the appropriate body to send with the request to the backend, then making the request, and then returning the response data (as a dictionary) to the calling statement. Look at your <code>/check</code> endpoint to see which keys the body needs.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to check_user_input
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># frontend.py</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> check_user_input(<span class="va">self</span>):</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""Send user input to the API for validation."""</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        <span class="co"># create the body</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        body <span class="op">=</span> {</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"sequence"</span>: <span class="va">self</span>.sequence,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">"user_input"</span>: <span class="va">self</span>.user_input</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        <span class="co"># make the request with the body</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        response <span class="op">=</span> requests.post(<span class="ss">f"</span><span class="sc">{</span>Simon<span class="sc">.</span>API_URL<span class="sc">}</span><span class="ss">/check"</span>, json<span class="op">=</span>body)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        <span class="co"># convert the response data to a python dictionary</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        response_data <span class="op">=</span> response.json()</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        <span class="co"># return to the calling statement</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: check_user_input
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"from frontend import Simon; s = Simon(); s.sequence = ['red']; s.user_input = ['red']; print(s.check_user_input())"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This should print a dictionary with <code>'correct': True</code>. Change <code>user_input</code> to <code>['blue']</code> and run it again to see <code>'correct': False</code>.</p>
+</div>
+</div>
+</section>
+<section id="play-the-game" class="level2">
+<h2 class="anchored" data-anchor-id="play-the-game">Play the Game</h2>
+<p>At this point your frontend and backend files should be tested. Run the whole game:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> frontend.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The sequence should grow by one color each round, and the game should end the first time you get it wrong.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: across the network
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now play with your partner’s backend, just as your Pihoot clicker talked to the instructor’s computer instead of your own:</p>
+<ol type="1">
+<li><p>The person running the backend finds their IP address (look at the <code>Running on http://...</code> lines when <code>backend.py</code> starts) and shares it.</p></li>
+<li><p>The person running the frontend changes <code>IP_ADDR</code> in <code>frontend.py</code> to that address.</p></li>
+<li><p>Both people must be on the same network. If the frontend can’t connect, first try visiting <code>http://thatipaddress:8000/test</code> in a browser. If that works, the problem is in your code. If it doesn’t, make sure both RPis are on the same network (the <code>hostname -I</code> command shows each one’s address). Some guest and campus networks stop devices from talking to each other.</p></li>
+</ol>
+<p>When you’re finished, swap roles or share your code with each other for record keeping.</p>
+</div>
+</div>
 
 
 </section>

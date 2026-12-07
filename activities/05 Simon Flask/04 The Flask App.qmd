@@ -8,7 +8,9 @@ Now let's create a file called `backend.py` that will contain the code for our F
 
 The first thing we need to do in this file is import the various bits of the Flask package that we will use.
 
-Specifically, we will use the following:
+## Challenge 5: Imports
+
+Specifically, we will use the following from the `flask` package:
 
 1. Flask - the class named Flask that is used to create an instance of a Flask application.
 
@@ -16,17 +18,24 @@ Specifically, we will use the following:
 
 3. request - a variable that represents the request from the frontend.
 
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 5: Write the imports
+
+At the top of `backend.py`, import `Flask`, `jsonify`, and `request` from `flask`. Additionally, import your `GameState` class from `gamestate.py`.
+:::
+
+<details>
+<summary>Click to reveal a solution to the imports</summary>
 
 ```python
+# backend.py
 from flask import Flask, jsonify, request
-```
-
-Additionally we will need to import our GameState class.
-
-```python
-# other imports not shown
 from gamestate import GameState
 ```
+
+</details>
+
+## The Structure
 
 Now that everything is imported, let's look at the structure of the Flask server. We will need the following components:
 
@@ -43,7 +52,8 @@ Now that everything is imported, let's look at the structure of the Flask server
 
 We have outlined this below with some comments that describe each portion. We have also included an additional `test` function so that will let you test if the app is running.
 
-```Python
+```python
+# backend.py
 
 # create the app
 app = Flask(__name__)
@@ -77,15 +87,19 @@ if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=8000)
 ```
 
+Copy this outline into `backend.py` below your imports. The `pass` statements are placeholders that you will replace in the next chapter.
+
+## Running the App
+
 Let's go over the `app.run()` function. The `host` option let's us specify where we want to host the application. By default, this option is set to 127.0.0.1. This address, 127.0.0.1, represents the machine you're working on and can only be accessed from your machine. That is to say, if someone else visits 127.0.0.1 from their machine, it accesses their machine, not your machine.
 
 Setting the host to 0.0.0.0 will expose the application to our local network. Thus, if you give someone your ip address, they get access to the app. When we run the backend.py file, Flask will display your ip address in the terminal for you to share it with a classmate, or someone else on your machine.
 
-The port will come after the ip address. By default, flask sets this value to 5000, but we have found that some machines already use 5000 for other services, thus we have changed it to 8000.
+The port will come after the ip address, just like the port `5000` that your Pihoot client used to find the quiz server. By default, flask sets this value to 5000, but we have found that some machines already use 5000 for other services, thus we have changed it to 8000.
 
 Ultimately, if your ip on your network is 192.168.68.64, then you will visit 192.168.68.64:8000/test to test if the app is working.
 
-Once you have the code above in the backend.py file, run `python backend.py`. It should give you the ipaddress of where it is hosted. 
+Once you have the code above in the backend.py file, run `python backend.py`. (You can also find your RPi's IP address at any time with `hostname -I`.) It should give you the ipaddress of where it is hosted. 
 
 ```sh
 # Example output after running python backend.py
@@ -93,3 +107,17 @@ Once you have the code above in the backend.py file, run `python backend.py`. It
  * Running on http://127.0.0.1:8000
  * Running on http://192.168.68.64:8000
 ```
+
+::: {.callout-note icon=false appearance="simple"}
+### Test it: the test endpoint
+
+With the server running, open a web browser and visit `http://127.0.0.1:8000/test`. You should see:
+
+```
+{"message":"Test works.","success":true}
+```
+
+If someone else is on your network, they can visit `http://youripaddress:8000/test` to confirm that they can reach your server. The terminal running `backend.py` will print a line for every request it receives, which is a lot like the messages printed by the Pihoot client.
+
+If the page doesn't load, check that the app is still running, that the port is `8000`, and that the machine visiting the page is on the same network as your RPi. Stop the server with Ctrl+C.
+:::

@@ -6,27 +6,96 @@ title: The Main Loop
 
 After joining, the program repeats two steps forever. The variable `canAnswer` keeps track of where things stand: it is `True` only while a question is open and you have not yet answered.
 
-### Step 1: Handle Messages
+## Challenge 7: Handle Messages
 
-Handle every message from the server. Each message is split into words, so `"RESULT CORRECT 1850".split()` gives `["RESULT", "CORRECT", "1850"]`, and `parts[0]` is the command.
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 7: React to the server
+
+In the first step of the loop, handle every message from the server (the list returned by `receiveMessages(sock)`). Print each message so you can see it in the console.
+
+Each message is split into words, so `"RESULT CORRECT 1850".split()` gives `["RESULT", "CORRECT", "1850"]`, and `parts[0]` is the command. Skip any message that is empty.
 
 - On `QUESTION`, allow an answer (`canAnswer = True`) and clear the result LEDs.
 
 - On `RESULT`, stop allowing answers and show the result (`parts[1]`).
+:::
 
-### Step 2: Check the Switches
+<details>
+<summary>Click to reveal a solution to handling messages</summary>
 
-Check each of the four switches. The loop `for choice in choices` reads each switch pin. When one reads HIGH, `choices.index(choice)` finds its position `i`, so `answers[i]` is its letter.
+```python
+# client.py
+            for message in receiveMessages(sock):
+                print(f"received: {message}")
+                parts = message.split()
+                if len(parts) == 0:
+                    continue
 
-Inside that `if`, add your code: if an answer is allowed, send the `ANSWER` message for `answers[i]`, then stop allowing answers. A press when no question is open, or a second press after answering, still prints the selection but sends nothing.
+                if parts[0] == "QUESTION":
+                    canAnswer = True
+                    showResult("")
+
+                elif parts[0] == "RESULT":
+                    canAnswer = False
+                    showResult(parts[1])
+```
+
+</details>
+
+::: {.callout-note icon=false appearance="simple"}
+### Test it: messages
+
+Run your client against the test server. Your client should print `received: WELCOME ...` right after joining. Now type these into the test server one at a time:
+
+1. `RESULT CORRECT 850`: the green LED should light.
+
+2. `RESULT WRONG 0`: the red LED should light.
+
+3. `QUESTION 1`: both LEDs should turn off.
+
+Your client should print every message it receives.
+:::
+
+## Challenge 8: Check the Switches
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 8: Send an answer
+
+In the second step of the loop, check each of the four switches. The loop `for choice in choices` reads each switch pin with `GPIO.input(choice)`. When one reads HIGH, `choices.index(choice)` finds its position `i`, so `answers[i]` is its letter.
+
+Inside that `if`, add your code: if an answer is allowed, send the `ANSWER` message for `answers[i]`, then stop allowing answers. A press when no question is open, or a second press after answering, should still print the selection but send nothing.
+:::
+
+<details>
+<summary>Click to reveal a solution to checking the switches</summary>
+
+```python
+# client.py
+            for choice in choices:
+                if GPIO.input(choice) == GPIO.HIGH:
+                    i = choices.index(choice)
+                    print(f"selection: {choice} -> {answers[i]}")
+                    if canAnswer:
+                        sendMessage(sock, "ANSWER " + answers[i])
+                        canAnswer = False
+                    sleep(1)  # delay the input from being spam detected
+```
+
+</details>
+
+::: {.callout-note icon=false appearance="simple"}
+### Test it: answering
+
+With your client still running against the test server, press a switch *before* typing anything. The client should print `selection: ...` but the server should receive nothing. Now type `QUESTION 1` into the server and press switch C. The server should print `received: 'ANSWER C'` and reply `GOT C`. Press another switch: the client prints the selection, but nothing more is sent. Type `QUESTION 2` and you can answer again.
+:::
 
 ## Cleaning Up
 
 The whole loop is wrapped in a `try` block. Pressing Ctrl+C or losing the connection ends the program, and the `finally` part always resets the GPIO pins and closes the socket.
 
-## Testing
+## Testing with the Real Server
 
-When your program is running, every message sent and received is printed to the console. Watch these as you play: they are the conversation between your RPi and the server. When your instructor opens the first question, every RPi in the room prints `received: QUESTION 1` at the same moment. That's the network at work!
+Once everything works with the test server, change `IP` and `PORT` to the values your instructor gives you and try it for real. When your program is running, every message sent and received is printed to the console. Watch these as you play: they are the conversation between your RPi and the server. When your instructor opens the first question, every RPi in the room prints `received: QUESTION 1` at the same moment. That's the network at work!
 
 The console output is your best tool. Every message your program sends or receives is printed, so you can see exactly where the conversation breaks down. If something goes wrong, the error message usually points straight at the problem:
 

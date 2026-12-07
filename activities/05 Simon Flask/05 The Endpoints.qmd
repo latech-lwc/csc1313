@@ -4,12 +4,51 @@ title: The Endpoints
 
 ## Filling in the Endpoints
 
-Let's fill in each function. We begin with the `start` function. For the start function, we want it to create a GameState object and add a welcome message to it. Next, have it add two colors to the sequence to begin with, and then create a response from the gamestate object that we can then return to the client that requested the data. Note that the `jsonify()` function provided by flask, can take in a dictionary and turn it into a flask Response object.
+Each endpoint is a function that handles one kind of request, just as your Pihoot client reacted to each kind of message. Here is how they line up:
+
+| Simon endpoint | Similar Pihoot message | Purpose |
+|---|---|---|
+| `/start` | `JOIN` / `WELCOME` | Begin a new game |
+| `/next` | `QUESTION` | Get the next sequence |
+| `/check` | `ANSWER` / `RESULT` | Submit an answer and find out if it was right |
+
+Replace each `pass` in `backend.py` with a working function.
+
+::: {.callout-note icon=false appearance="simple"}
+### How to test an endpoint
+
+The `/start`, `/next`, and `/check` endpoints only accept `POST` requests, so you can't simply visit them in a browser. Instead, we'll send requests from a second terminal using the `requests` library you installed.
+
+1. In the first terminal (with the virtual environment active), run `python backend.py` and leave it running. Because the app runs with `debug=True`, it restarts automatically each time you save your file.
+
+2. Open a second terminal, activate the virtual environment there too, and run the test commands from each challenge.
+
+Once the virtual environment is active, `python` runs the virtual environment's Python, so use `python` (not `python3`) for every command in this activity.
+:::
+
+## Challenge 6: /start
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 6: Start a game
+
+Complete the `start` function so that it:
+
+1. Creates a `GameState` object.
+
+2. Gives it a welcome message.
+
+3. Adds two colors to the sequence to begin with.
+
+4. Creates a response from the game state and returns it.
+
+Note that the `jsonify()` function provided by flask can take in a dictionary and turn it into a flask Response object.
+:::
 
 <details>
 <summary>Click to reveal a solution to the start function</summary>
 
 ```python
+# backend.py
 @app.route("/start", methods=["POST"])
 def start():
     """Start a new game."""
@@ -30,15 +69,45 @@ def start():
 
 </details>
 
-Now we look at the function `next()`. This function expects that the body of the request contains a sequence in it already. It will create a gamestate object from the body (represented as request.json), add a color to the sequence, set a message stating it added the color, create a response using `jsonify()` and then return the response.
+::: {.callout-note icon=false appearance="simple"}
+### Test it: /start
 
+In the second terminal, run:
 
-Upon completion, this function might look as follows:
+```sh
+python -c "import requests; print(requests.post('http://127.0.0.1:8000/start').json())"
+```
+
+You should see something like:
+
+```
+{'correct': False, 'message': 'Welcome to Simon', 'sequence': ['red', 'green'], 'user_input': []}
+```
+
+Run it a few times: the colors should change. If you see `500 Internal Server Error` or a traceback, look at the first terminal. Flask prints the full error there.
+:::
+
+## Challenge 7: /next
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 7: Add to the sequence
+
+The `next()` function expects that the body of the request already contains a sequence. Complete it so that it:
+
+1. Creates a `GameState` object from the body of the request (represented as `request.json`).
+
+2. Adds a color to the sequence.
+
+3. Sets a message stating it added the color.
+
+4. Creates a response using `jsonify()` and returns it.
+:::
 
 <details>
 <summary>Click to reveal a solution to the next function</summary>
 
 ```python
+# backend.py
 @app.route("/next", methods=["POST"])
 def next():
     """Add a value to the sequence
@@ -62,14 +131,39 @@ def next():
 
 </details>
 
-The last function we need to fill out is the `check()` function. This function will expect that the body in the request contains both the correct `sequence` and the `user_input`. It will first create a gamestate object, then check if the user input sequence matches the correct sequence. If it does match, set the state's `correct` flag to True and provide a congratulatory message. If not then set the `correct` flag to false and let the user know they were wrong by setting an appropriate message. In either situation, be sure to `jsonify()` the game state before returning it.
+::: {.callout-note icon=false appearance="simple"}
+### Test it: /next
 
-Once completed, it may look like the following function:
+This request needs a body. The `json=` argument attaches a dictionary to the request:
+
+```sh
+python -c "import requests; print(requests.post('http://127.0.0.1:8000/next', json={'sequence': ['red', 'blue']}).json())"
+```
+
+The response should contain the same two colors followed by one new color, and the message `Added a color.`
+:::
+
+## Challenge 8: /check
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 8: Check the player's answer
+
+The `check()` function expects that the body of the request contains both the correct `sequence` and the `user_input`. Complete it so that it:
+
+1. Creates a `GameState` object from the request.
+
+2. Compares the user's input to the sequence.
+
+3. If they match, sets the `correct` flag to `True` and provides a congratulatory message. If not, sets the `correct` flag to `False` and lets the user know they were wrong with an appropriate message.
+
+4. In either situation, `jsonify()`s the game state before returning it.
+:::
 
 <details>
 <summary>Click to reveal a solution to the check function</summary>
 
 ```python
+# backend.py
 @app.route("/check", methods=["POST"])
 def check():
     """Check if the user's sequence is valid
@@ -93,3 +187,23 @@ def check():
 ```
 
 </details>
+
+::: {.callout-note icon=false appearance="simple"}
+### Test it: /check
+
+Test both outcomes. First, a matching answer:
+
+```sh
+python -c "import requests; print(requests.post('http://127.0.0.1:8000/check', json={'sequence': ['red', 'blue'], 'user_input': ['red', 'blue']}).json())"
+```
+
+This should return `'correct': True` and the congratulatory message. Now a wrong answer:
+
+```sh
+python -c "import requests; print(requests.post('http://127.0.0.1:8000/check', json={'sequence': ['red', 'blue'], 'user_input': ['blue', 'red']}).json())"
+```
+
+This should return `'correct': False`. Try a few more cases, such as an answer that is too short, to see how your function behaves.
+:::
+
+The backend is now complete. If you're working with a partner, this is a good time to hand your IP address to the person building the frontend so they can test against your server.

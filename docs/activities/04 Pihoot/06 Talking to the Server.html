@@ -841,10 +841,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#connecting" id="toc-connecting" class="nav-link active" data-scroll-target="#connecting">Connecting</a></li>
-  <li><a href="#sending" id="toc-sending" class="nav-link" data-scroll-target="#sending">Sending</a></li>
-  <li><a href="#receiving" id="toc-receiving" class="nav-link" data-scroll-target="#receiving">Receiving</a></li>
-  <li><a href="#joining" id="toc-joining" class="nav-link" data-scroll-target="#joining">Joining</a></li>
+  <li><a href="#testing-without-the-instructor" id="toc-testing-without-the-instructor" class="nav-link active" data-scroll-target="#testing-without-the-instructor">Testing Without the Instructor</a></li>
+  <li><a href="#challenge-3-connect" id="toc-challenge-3-connect" class="nav-link" data-scroll-target="#challenge-3-connect">Challenge 3: connect</a></li>
+  <li><a href="#challenge-4-sendmessage" id="toc-challenge-4-sendmessage" class="nav-link" data-scroll-target="#challenge-4-sendmessage">Challenge 4: sendMessage</a></li>
+  <li><a href="#challenge-5-receivemessages" id="toc-challenge-5-receivemessages" class="nav-link" data-scroll-target="#challenge-5-receivemessages">Challenge 5: receiveMessages</a></li>
+  <li><a href="#challenge-6-join-the-quiz" id="toc-challenge-6-join-the-quiz" class="nav-link" data-scroll-target="#challenge-6-join-the-quiz">Challenge 6: Join the Quiz</a></li>
   </ul>
 </nav>
     </div>
@@ -871,31 +872,141 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="connecting" class="level2">
-<h2 class="anchored" data-anchor-id="connecting">Connecting</h2>
-<p>The <code>connect</code> function must create a TCP socket and connect it to <code>IP</code> and <code>PORT</code>. Look back at the example in <a href="../../activities/04 Pihoot/02 Clients and Servers.html">Clients and Servers</a>. The function should then add one more line:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>sock.settimeout(<span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Normally, <code>recv()</code> waits until data arrives, possibly forever. While it waits, nobody checks the switches! With a timeout, <code>recv()</code> waits at most 0.05 seconds and then gives up, so the program can go back to checking the switches.</p>
-<p>Finally, the function should return the socket.</p>
+<p>In this chapter you will complete the four network pieces of the template: connecting, sending, receiving, and joining.</p>
+<section id="testing-without-the-instructor" class="level2">
+<h2 class="anchored" data-anchor-id="testing-without-the-instructor">Testing Without the Instructor</h2>
+<p>You don’t need the real quiz server to test your code. Download <a href="files/testServer.py">testServer.py</a>, a tiny stand-in server that runs on your RPi.</p>
+<ol type="1">
+<li><p>Open two terminals. In the first, run <code>python3 testServer.py</code>.</p></li>
+<li><p>In your client, set <code>IP = "127.0.0.1"</code> and <code>PORT = 5000</code>. The address <code>127.0.0.1</code> always means “this same computer”.</p></li>
+<li><p>Run your client in the second terminal.</p></li>
+</ol>
+<p>The test server prints everything your client sends. It answers a <code>JOIN</code> with <code>WELCOME</code> and an <code>ANSWER</code> with <code>GOT</code>, and anything you type into it (then ENTER) is sent to your client, so you can play the instructor yourself. Before the real quiz, change <code>IP</code> back to the address your instructor gives you.</p>
 </section>
-<section id="sending" class="level2">
-<h2 class="anchored" data-anchor-id="sending">Sending</h2>
-<p>The <code>sendMessage(sock, message)</code> function must send one message to the server. Remember the two rules from earlier: every message ends with <code>"\n"</code>, and sockets send bytes, not text.</p>
+<section id="challenge-3-connect" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-3-connect">Challenge 3: connect</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 3: Connect to the server
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Complete the <code>connect()</code> function so that it:</p>
+<ol type="1">
+<li><p>Creates a TCP socket called <code>sock</code>.</p></li>
+<li><p>Connects the socket to <code>IP</code> and <code>PORT</code>.</p></li>
+<li><p>Calls <code>sock.settimeout(0.05)</code>.</p></li>
+<li><p>Returns the socket.</p></li>
+</ol>
+<p>Look back at the example in <a href="../../activities/04 Pihoot/02 Clients and Servers.html">Clients and Servers</a>. Remember that <code>connect</code> takes a single tuple.</p>
+</div>
+</div>
+<p>Why the timeout? Normally, <code>recv()</code> waits until data arrives, possibly forever. While it waits, nobody checks the switches! With a timeout, <code>recv()</code> waits at most 0.05 seconds and then gives up, so the program can go back to checking the switches.</p>
+<details>
+<summary>
+Click to reveal a solution to connect
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># client.py</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="ex">connect</span>():</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    sock <span class="op">=</span> socket.socket(socket.AF_INET, socket.SOCK_STREAM)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    sock.<span class="ex">connect</span>((IP, PORT))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    sock.settimeout(<span class="fl">0.05</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sock</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: connecting
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Start the test server, then run your client. The server should print <code>client connected</code>, and your client should print <code>connected to 127.0.0.1:5000</code>. If you see <code>ConnectionRefusedError</code>, the test server isn’t running or the port doesn’t match.</p>
+</div>
+</div>
 </section>
-<section id="receiving" class="level2">
-<h2 class="anchored" data-anchor-id="receiving">Receiving</h2>
-<p>The <code>receiveMessages(sock)</code> function must return a list of the complete messages that have arrived (often an empty list). Because TCP may split or combine messages, the function keeps any incomplete piece in a variable called <code>buffer</code> until the rest of it arrives:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># add the new text to anything left over from last time</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">buffer</span> <span class="op">+=</span> data.decode()</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># split into lines; the last piece has no "\n" yet, so keep it</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> <span class="bu">buffer</span>.split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">buffer</span> <span class="op">=</span> lines.pop()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>For example, if <code>buffer</code> holds <code>"GOT C\nRESULT COR"</code>, then <code>split</code> produces <code>["GOT C", "RESULT COR"]</code>. The <code>pop()</code> removes the last piece, <code>"RESULT COR"</code>, and it waits in <code>buffer</code> for the rest of its line. The complete message <code>"GOT C"</code> is returned.</p>
-<p>The function must also handle two special situations from <code>recv()</code>:</p>
+<section id="challenge-4-sendmessage" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-4-sendmessage">Challenge 4: sendMessage</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 4: Send a message
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Complete the <code>sendMessage(sock, message)</code> function so that it sends one message to the server. Remember the two rules from earlier:</p>
 <ul>
+<li><p>every message ends with <code>"\n"</code>, and</p></li>
+<li><p>sockets send bytes, not text.</p></li>
+</ul>
+<p>It is also helpful to <code>print</code> each message as it is sent so you can watch the conversation in the console.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to sendMessage
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># client.py</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sendMessage(sock, message):</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"sending: </span><span class="sc">{</span>message<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    sock.sendall((message <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>).encode())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: sending
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Temporarily add a line after <code>connect()</code> in the main section:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># client.py (temporary test)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    sendMessage(sock, <span class="st">"HELLO"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The test server should print <code>received: 'HELLO'</code>. If nothing appears, the <code>"\n"</code> is probably missing. Remove the test line when you’re done.</p>
+</div>
+</div>
+</section>
+<section id="challenge-5-receivemessages" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-5-receivemessages">Challenge 5: receiveMessages</h2>
+<p>Because TCP may split or combine messages, <code>receiveMessages(sock)</code> keeps any incomplete piece in a global variable called <code>buffer</code> until the rest of it arrives. Here is the key idea:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># client.py</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># add the new text to anything left over from last time</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">buffer</span> <span class="op">+=</span> data.decode()</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># split into lines; the last piece has no "\n" yet, so keep it</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> <span class="bu">buffer</span>.split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">buffer</span> <span class="op">=</span> lines.pop()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For example, if <code>buffer</code> holds <code>"GOT C\nRESULT COR"</code>, then <code>split</code> produces <code>["GOT C", "RESULT COR"]</code>. The <code>pop()</code> removes the last piece, <code>"RESULT COR"</code>, and it waits in <code>buffer</code> for the rest of its line. The complete message <code>"GOT C"</code> is returned.</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 5: Receive messages
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Complete the <code>receiveMessages(sock)</code> function so that it returns a list of the complete messages that have arrived (often an empty list). It should:</p>
+<ol type="1">
+<li><p>Call <code>sock.recv(1024)</code> to get up to 1024 bytes.</p></li>
 <li><p>If nothing arrives within the 0.05 second timeout, <code>recv()</code> raises a <code>socket.timeout</code> error. Catch it and return an empty list.</p></li>
 <li><p>If <code>recv()</code> returns zero bytes (<code>b""</code>), the server has closed the connection. Raise a <code>ConnectionError</code>.</p></li>
-</ul>
+<li><p>Otherwise, use the code above to update <code>buffer</code> and return the complete lines.</p></li>
+</ol>
+<p><strong>Hint:</strong> The function begins with <code>global buffer</code> so that it can change the variable defined at the top of the file.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -909,11 +1020,79 @@ Warning
 <p>Write <code>except socket.timeout:</code> and not <code>except sock.timeout:</code>. Here <code>sock</code> is your socket, and its timeout is just the number 0.05. The error belongs to the <code>socket</code> module.</p>
 </div>
 </div>
+<details>
+<summary>
+Click to reveal a solution to receiveMessages
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># client.py</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> receiveMessages(sock):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> <span class="bu">buffer</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> sock.recv(<span class="dv">1024</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> socket.timeout:</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> []</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> data <span class="op">==</span> <span class="st">b""</span>:</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ConnectionError</span>(<span class="st">"the server closed the connection"</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">buffer</span> <span class="op">+=</span> data.decode()</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    lines <span class="op">=</span> <span class="bu">buffer</span>.split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">buffer</span> <span class="op">=</span> lines.pop()</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> lines</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: receiving
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Temporarily add this to the main section, after <code>connect()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># client.py (temporary test)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(receiveMessages(sock))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You’ll see a stream of <code>[]</code> lines. Now type <code>QUESTION 1</code> into the test server and press ENTER: your client should print <code>['QUESTION 1']</code>. Next, type <code>A</code> then ENTER, then <code>B</code> then ENTER, quickly, and see how the results arrive. Finally, close the test server with Ctrl+C and make sure your client stops with a <code>ConnectionError</code>. Remove the test code when you’re done.</p>
+</div>
+</div>
 </section>
-<section id="joining" class="level2">
-<h2 class="anchored" data-anchor-id="joining">Joining</h2>
-<p>After connecting, the program must send the <code>JOIN</code> message with your student ID and your name. Check the <a href="../../activities/04 Pihoot/03 The Protocol.html">protocol table</a> for its exact format.</p>
+<section id="challenge-6-join-the-quiz" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-6-join-the-quiz">Challenge 6: Join the Quiz</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 6: Send JOIN
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In the main section of the template, right after the program connects, send the <code>JOIN</code> message with your student ID and your name. Check the <a href="../../activities/04 Pihoot/03 The Protocol.html">protocol table</a> for its exact format. You already wrote the function that sends messages.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to the JOIN message
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># client.py</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    sendMessage(sock, <span class="st">"JOIN "</span> <span class="op">+</span> ID <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> NAME)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <p>Until you have sent <code>JOIN</code>, the server will ignore you. Once it works, your name appears on the projector within a second, and your console shows <code>received: WELCOME</code> followed by your name.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: joining
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run your client against the test server. The server should print <code>received: 'JOIN 12345678 Your Name'</code> (with your own ID and name), reply with <code>WELCOME</code>, and nothing else should look wrong. Your client doesn’t print the reply yet. You will add that in the next chapter.</p>
+<p>If the server prints <code>(that does not look like a JOIN or ANSWER message)</code>, check the spaces in your message.</p>
+</div>
+</div>
 
 
 </section>

@@ -842,6 +842,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#the-flask-app---backend.py" id="toc-the-flask-app---backend.py" class="nav-link active" data-scroll-target="#the-flask-app---backend.py">The Flask App - backend.py</a></li>
+  <li><a href="#challenge-5-imports" id="toc-challenge-5-imports" class="nav-link" data-scroll-target="#challenge-5-imports">Challenge 5: Imports</a></li>
+  <li><a href="#the-structure" id="toc-the-structure" class="nav-link" data-scroll-target="#the-structure">The Structure</a></li>
+  <li><a href="#running-the-app" id="toc-running-the-app" class="nav-link" data-scroll-target="#running-the-app">Running the App</a></li>
   </ul>
 </nav>
     </div>
@@ -872,16 +875,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="the-flask-app---backend.py">The Flask App - backend.py</h2>
 <p>Now let’s create a file called <code>backend.py</code> that will contain the code for our Flask application. This file will simply be a collection of functions that are defined in such a way to handle requests from some frontend application.</p>
 <p>The first thing we need to do in this file is import the various bits of the Flask package that we will use.</p>
-<p>Specifically, we will use the following:</p>
+</section>
+<section id="challenge-5-imports" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-5-imports">Challenge 5: Imports</h2>
+<p>Specifically, we will use the following from the <code>flask</code> package:</p>
 <ol type="1">
 <li><p>Flask - the class named Flask that is used to create an instance of a Flask application.</p></li>
 <li><p>jsonify - a function that can take in a dictionary, turn it into the proper JSON format, and then return a flask Response object. The Response object can be returned to the frontend.</p></li>
 <li><p>request - a variable that represents the request from the frontend.</p></li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> flask <span class="im">import</span> Flask, jsonify, request</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Additionally we will need to import our GameState class.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># other imports not shown</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gamestate <span class="im">import</span> GameState</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 5: Write the imports
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>At the top of <code>backend.py</code>, import <code>Flask</code>, <code>jsonify</code>, and <code>request</code> from <code>flask</code>. Additionally, import your <code>GameState</code> class from <code>gamestate.py</code>.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to the imports
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># backend.py</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> flask <span class="im">import</span> Flask, jsonify, request</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gamestate <span class="im">import</span> GameState</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</section>
+<section id="the-structure" class="level2">
+<h2 class="anchored" data-anchor-id="the-structure">The Structure</h2>
 <p>Now that everything is imported, let’s look at the structure of the Flask server. We will need the following components:</p>
 <ol type="1">
 <li><p>The app itself</p></li>
@@ -891,46 +917,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>A main portion of the file that runs the app.</p></li>
 </ol>
 <p>We have outlined this below with some comments that describe each portion. We have also included an additional <code>test</code> function so that will let you test if the app is running.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># create the app</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>app <span class="op">=</span> Flask(<span class="va">__name__</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># The app.route decorator allows us to define a url path that will cause a function to execute</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># so, in this case, if we visit domainname/start, or ipaddress/start, then the start function will trigger</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># We also are only going to allow POST requests at this endpoint</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">@app.route</span>(<span class="st">"/start"</span>, methods<span class="op">=</span>[<span class="st">"POST"</span>])</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> start():</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span> </span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">@app.route</span>(<span class="st">"/next"</span>, methods<span class="op">=</span>[<span class="st">"POST"</span>])</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="bu">next</span>():</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span> </span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="at">@app.route</span>(<span class="st">"/check"</span>, methods<span class="op">=</span>[<span class="st">"POST"</span>])</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check():</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># A test function just to see if hosting is working for us.</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="at">@app.route</span>(<span class="st">"/test"</span>, methods<span class="op">=</span>[<span class="st">"GET"</span>])</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test():</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> jsonify({<span class="st">"success"</span>: <span class="va">True</span>, <span class="st">"message"</span>: <span class="st">"Test works."</span>})</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="co"># If we run this file directly, then we want to launch the app.</span></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># configuration for running the app</span></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 0.0.0.0 exposes the app to our local network (campus if you're on campus)</span></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># and 8000 is the port</span></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># visiting youripaddress:8000/test will trigger the test() function</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    app.run(debug<span class="op">=</span><span class="va">True</span>, host<span class="op">=</span><span class="st">"0.0.0.0"</span>, port<span class="op">=</span><span class="dv">8000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># backend.py</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># create the app</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>app <span class="op">=</span> Flask(<span class="va">__name__</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># The app.route decorator allows us to define a url path that will cause a function to execute</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># so, in this case, if we visit domainname/start, or ipaddress/start, then the start function will trigger</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># We also are only going to allow POST requests at this endpoint</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="at">@app.route</span>(<span class="st">"/start"</span>, methods<span class="op">=</span>[<span class="st">"POST"</span>])</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> start():</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span> </span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">@app.route</span>(<span class="st">"/next"</span>, methods<span class="op">=</span>[<span class="st">"POST"</span>])</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="bu">next</span>():</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span> </span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">@app.route</span>(<span class="st">"/check"</span>, methods<span class="op">=</span>[<span class="st">"POST"</span>])</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check():</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co"># A test function just to see if hosting is working for us.</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">@app.route</span>(<span class="st">"/test"</span>, methods<span class="op">=</span>[<span class="st">"GET"</span>])</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test():</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> jsonify({<span class="st">"success"</span>: <span class="va">True</span>, <span class="st">"message"</span>: <span class="st">"Test works."</span>})</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"># If we run this file directly, then we want to launch the app.</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># configuration for running the app</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 0.0.0.0 exposes the app to our local network (campus if you're on campus)</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># and 8000 is the port</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># visiting youripaddress:8000/test will trigger the test() function</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    app.run(debug<span class="op">=</span><span class="va">True</span>, host<span class="op">=</span><span class="st">"0.0.0.0"</span>, port<span class="op">=</span><span class="dv">8000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Copy this outline into <code>backend.py</code> below your imports. The <code>pass</code> statements are placeholders that you will replace in the next chapter.</p>
+</section>
+<section id="running-the-app" class="level2">
+<h2 class="anchored" data-anchor-id="running-the-app">Running the App</h2>
 <p>Let’s go over the <code>app.run()</code> function. The <code>host</code> option let’s us specify where we want to host the application. By default, this option is set to 127.0.0.1. This address, 127.0.0.1, represents the machine you’re working on and can only be accessed from your machine. That is to say, if someone else visits 127.0.0.1 from their machine, it accesses their machine, not your machine.</p>
 <p>Setting the host to 0.0.0.0 will expose the application to our local network. Thus, if you give someone your ip address, they get access to the app. When we run the backend.py file, Flask will display your ip address in the terminal for you to share it with a classmate, or someone else on your machine.</p>
-<p>The port will come after the ip address. By default, flask sets this value to 5000, but we have found that some machines already use 5000 for other services, thus we have changed it to 8000.</p>
+<p>The port will come after the ip address, just like the port <code>5000</code> that your Pihoot client used to find the quiz server. By default, flask sets this value to 5000, but we have found that some machines already use 5000 for other services, thus we have changed it to 8000.</p>
 <p>Ultimately, if your ip on your network is 192.168.68.64, then you will visit 192.168.68.64:8000/test to test if the app is working.</p>
-<p>Once you have the code above in the backend.py file, run <code>python backend.py</code>. It should give you the ipaddress of where it is hosted.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example output after running python backend.py</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Running on all addresses <span class="er">(</span><span class="ex">0.0.0.0</span><span class="kw">)</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Running on http://127.0.0.1:8000</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Running on http://192.168.68.64:8000</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Once you have the code above in the backend.py file, run <code>python backend.py</code>. (You can also find your RPi’s IP address at any time with <code>hostname -I</code>.) It should give you the ipaddress of where it is hosted.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example output after running python backend.py</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Running on all addresses <span class="er">(</span><span class="ex">0.0.0.0</span><span class="kw">)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Running on http://127.0.0.1:8000</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a> <span class="ex">*</span> Running on http://192.168.68.64:8000</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: the test endpoint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>With the server running, open a web browser and visit <code>http://127.0.0.1:8000/test</code>. You should see:</p>
+<pre><code>{"message":"Test works.","success":true}</code></pre>
+<p>If someone else is on your network, they can visit <code>http://youripaddress:8000/test</code> to confirm that they can reach your server. The terminal running <code>backend.py</code> will print a line for every request it receives, which is a lot like the messages printed by the Pihoot client.</p>
+<p>If the page doesn’t load, check that the app is still running, that the port is <code>8000</code>, and that the machine visiting the page is on the same network as your RPi. Stop the server with Ctrl+C.</p>
+</div>
+</div>
 
 
 </section>

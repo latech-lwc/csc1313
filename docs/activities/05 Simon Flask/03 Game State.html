@@ -842,6 +842,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#game-state---gamestate.py" id="toc-game-state---gamestate.py" class="nav-link active" data-scroll-target="#game-state---gamestate.py">Game State - gamestate.py</a></li>
+  <li><a href="#challenge-1-the-constructor" id="toc-challenge-1-the-constructor" class="nav-link" data-scroll-target="#challenge-1-the-constructor">Challenge 1: The Constructor</a></li>
+  <li><a href="#challenge-2-to_dictionary" id="toc-challenge-2-to_dictionary" class="nav-link" data-scroll-target="#challenge-2-to_dictionary">Challenge 2: to_dictionary</a></li>
+  <li><a href="#challenge-3-from_dictionary" id="toc-challenge-3-from_dictionary" class="nav-link" data-scroll-target="#challenge-3-from_dictionary">Challenge 3: from_dictionary</a></li>
+  <li><a href="#challenge-4-add_color" id="toc-challenge-4-add_color" class="nav-link" data-scroll-target="#challenge-4-add_color">Challenge 4: add_color</a></li>
   </ul>
 </nav>
     </div>
@@ -871,70 +875,181 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="game-state---gamestate.py" class="level2">
 <h2 class="anchored" data-anchor-id="game-state---gamestate.py">Game State - gamestate.py</h2>
 <p>First, let’s create a file called <code>gamestate.py</code>. This file will contain a single class that will represent the state of the game at any given moment. Since we are not using a database in this lesson, the state of the game will be passed back and forth to/from the frontend.</p>
-<p>In <code>gamestate.py</code>, create the a class called GameState and the constructor.</p>
+<p>In Pihoot, the server remembered everything about you (your name, your score, whether you had answered). Our Flask app won’t remember anything between requests. Instead, the client sends the game state along with every request and the backend sends the updated state back. A <code>GameState</code> object is how we organize that data.</p>
+</section>
+<section id="challenge-1-the-constructor" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-1-the-constructor">Challenge 1: The Constructor</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 1: Create the GameState class
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In <code>gamestate.py</code>, create a class called <code>GameState</code> with a constructor.</p>
 <p>The constructor won’t take in any arguments, but it will be used to initialize 4 instance variables:</p>
-<pre><code>1. `sequence` - a representation of the correct sequence of colors. `sequence` should be initialized as an empty list.
-
-2. `user_input` - a representation of the input provided by a user (from the frontend). `user_input` should be initialized as an empty list.
-
-3. `message` - a message that can accompany the responses to the requests from the frontend. `message` should be initilized as an empty string.
-
-4. `correct` - a boolean that will indicate if the user was correct or not when they request that their input is checked. This should be initialized to false.</code></pre>
-<p>After creating the constructor, add a class variable as a list that holds the 4 possible colors in the game: red, blue, green and yellow.</p>
-<p>Once complete, it may look something like this.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> GameState:</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A class to represent the current state of the game"""</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    COLORS <span class="op">=</span> [<span class="st">"red"</span>, <span class="st">"blue"</span>, <span class="st">"green"</span>, <span class="st">"yellow"</span>]</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.sequence <span class="op">=</span> []      <span class="co"># the sequence the user needs to imitate</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.user_input <span class="op">=</span> []    <span class="co"># the sequence provided by the user</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.message <span class="op">=</span> <span class="st">""</span>       <span class="co"># a message for the frontend</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.correct <span class="op">=</span> <span class="va">False</span>    <span class="co"># an indicator for if the user_input matched the sequence</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol type="1">
+<li><p><code>sequence</code> - a representation of the correct sequence of colors. <code>sequence</code> should be initialized as an empty list.</p></li>
+<li><p><code>user_input</code> - a representation of the input provided by a user (from the frontend). <code>user_input</code> should be initialized as an empty list.</p></li>
+<li><p><code>message</code> - a message that can accompany the responses to the requests from the frontend. <code>message</code> should be initialized as an empty string.</p></li>
+<li><p><code>correct</code> - a boolean that will indicate if the user was correct or not when they request that their input is checked. This should be initialized to <code>False</code>.</p></li>
+</ol>
+<p>After creating the constructor, add a class variable named <code>COLORS</code> as a list that holds the 4 possible colors in the game: red, blue, green and yellow.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to the constructor
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># gamestate.py</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> GameState:</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A class to represent the current state of the game"""</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    COLORS <span class="op">=</span> [<span class="st">"red"</span>, <span class="st">"blue"</span>, <span class="st">"green"</span>, <span class="st">"yellow"</span>]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.sequence <span class="op">=</span> []      <span class="co"># the sequence the user needs to imitate</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.user_input <span class="op">=</span> []    <span class="co"># the sequence provided by the user</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.message <span class="op">=</span> <span class="st">""</span>       <span class="co"># a message for the frontend</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.correct <span class="op">=</span> <span class="va">False</span>    <span class="co"># an indicator for if the user_input matched the sequence</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</section>
+<section id="challenge-2-to_dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-2-to_dictionary">Challenge 2: to_dictionary</h2>
 <p>Now, let’s create a function that can be used to turn the game state into something that can more easily be used when handling the transmission of the data to the front end. That is, we want to convert the game state into a dictionary that we can later plug into the Flask <code>jsonify</code> function.</p>
-<p>Let’s name the function <code>to_dictionary</code> to be clear about what it does. Additionally, this function should simply take each instance variable, place it in a dictionary where the key matches the name of the variable, and then return the dictionary.</p>
-<p>Once complete, your <code>to_dictionary</code> function may look like the following:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>    <span class="co"># other portions of the GameState class not shown</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> to_dictionary(<span class="va">self</span>):</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""A function that turns the game state </span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">        into a dictionary</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">        """</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="co"># The game state as a dictionary</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> {</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">"message"</span>: <span class="va">self</span>.message,     </span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">"sequence"</span>: <span class="va">self</span>.sequence, </span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>            <span class="st">"user_input"</span>: <span class="va">self</span>.user_input,</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>            <span class="st">"correct"</span>: <span class="va">self</span>.correct,</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        }</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It would also be convenient to have a function that takes in a dictionary and converts it into a GameState object for use to use in our code. Let’s create a function called <code>from_dictionary</code> that will do just that. Since this function isn’t going to be operating on an instance of GameState being passed into it, but instead create an instance and return it, we will make it a <em>static method</em>. In python, a <strong>static method</strong> is a method that belongs to a class that doesn’t implicitly take in a reference to the object it is called on, that is we don’t use <code>self</code> as an argument. We can use the <code>@staticmethod</code> decorator to make a method a staticmethod.</p>
-<p>A completed version of the <code>from_dictionary</code> method may be as follows:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>    <span class="co"># other portions of the GameState class not shown</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@staticmethod</span> </span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> from_dictionary(dict_) <span class="op">-&gt;</span> <span class="st">'GameState'</span>:</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""A function that takes a dictionary representation of the Game</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">        and creates a GameState object"""</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        </span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="co"># create a GameState object</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        game_state <span class="op">=</span> GameState()</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        </span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="co"># set the appropriate values, or set them to the defined preset</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        game_state.sequence <span class="op">=</span> dict_.get(<span class="st">"sequence"</span>, [])</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        game_state.user_input <span class="op">=</span> dict_.get(<span class="st">"user_input"</span>, [])</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        </span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        <span class="co"># return the newly created object</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> game_state</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>One final function for our GameState class is a function that appends a new color to the <code>sequence</code> instance variable. It should choose a color randomly from the list of colors provided as a class variable.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>    <span class="co"># other portions of the GameState class not shown</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> add_color(<span class="va">self</span>):</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.sequence.append(choice(GameState.COLORS))  <span class="co"># don't forget to import choice from the random library</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 2: Turn the game state into a dictionary
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add a method named <code>to_dictionary</code> to <code>GameState</code>. It should take each instance variable, place it in a dictionary where the key matches the name of the variable, and then return the dictionary.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to to_dictionary
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># gamestate.py</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># other portions of the GameState class not shown</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> to_dictionary(<span class="va">self</span>):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""A function that turns the game state </span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">        into a dictionary</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">        """</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="co"># The game state as a dictionary</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> {</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">"message"</span>: <span class="va">self</span>.message,     </span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>            <span class="st">"sequence"</span>: <span class="va">self</span>.sequence, </span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>            <span class="st">"user_input"</span>: <span class="va">self</span>.user_input,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>            <span class="st">"correct"</span>: <span class="va">self</span>.correct,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</section>
+<section id="challenge-3-from_dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-3-from_dictionary">Challenge 3: from_dictionary</h2>
+<p>It would also be convenient to have a function that takes in a dictionary and converts it into a <code>GameState</code> object for us to use in our code. Since this function isn’t going to be operating on an instance of <code>GameState</code> being passed into it, but instead creates an instance and returns it, we will make it a <em>static method</em>. In python, a <strong>static method</strong> is a method that belongs to a class that doesn’t implicitly take in a reference to the object it is called on, that is we don’t use <code>self</code> as an argument. We can use the <code>@staticmethod</code> decorator to make a method a staticmethod.</p>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 3: Turn a dictionary into a game state
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add a static method named <code>from_dictionary(dict_)</code> that:</p>
+<ol type="1">
+<li><p>Creates a <code>GameState</code> object.</p></li>
+<li><p>Sets its <code>sequence</code> and <code>user_input</code> from the dictionary, using an empty list if a key is missing.</p></li>
+<li><p>Returns the object.</p></li>
+</ol>
+<p><strong>Hint:</strong> <code>dict_.get("sequence", [])</code> returns the value for <code>"sequence"</code>, or <code>[]</code> if there is no such key.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to from_dictionary
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># gamestate.py</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># other portions of the GameState class not shown</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@staticmethod</span> </span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> from_dictionary(dict_) <span class="op">-&gt;</span> <span class="st">'GameState'</span>:</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="co">"""A function that takes a dictionary representation of the Game</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">        and creates a GameState object"""</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="co"># create a GameState object</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        game_state <span class="op">=</span> GameState()</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="co"># set the appropriate values, or set them to the defined preset</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        game_state.sequence <span class="op">=</span> dict_.get(<span class="st">"sequence"</span>, [])</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        game_state.user_input <span class="op">=</span> dict_.get(<span class="st">"user_input"</span>, [])</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="co"># return the newly created object</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> game_state</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</section>
+<section id="challenge-4-add_color" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-4-add_color">Challenge 4: add_color</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 4: Grow the sequence
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add a method named <code>add_color</code> that appends a new color to the <code>sequence</code> instance variable. It should choose a color randomly from the list of colors provided as a class variable.</p>
+<p><strong>Hint:</strong> The <code>random</code> library has a function named <code>choice</code> that picks a random item from a list. You will need to import it at the top of the file.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to add_color
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># gamestate.py</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># other portions of the GameState class not shown</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> add_color(<span class="va">self</span>):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.sequence.append(choice(GameState.COLORS))  <span class="co"># don't forget to import choice from the random library</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Note that the above function as written will require that you add the <code>from random import choice</code> import to the top of the <code>gamestate.py</code> file.</p>
+</details>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: the GameState class
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Before building the server, make sure the class works on its own. Add this to the bottom of <code>gamestate.py</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># gamestate.py (temporary test)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    state <span class="op">=</span> GameState()</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    state.add_color()</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    state.add_color()</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(state.to_dictionary())</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    copy <span class="op">=</span> GameState.from_dictionary(state.to_dictionary())</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(copy.sequence <span class="op">==</span> state.sequence)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run it with <code>python gamestate.py</code>. You should see a dictionary with two random colors in <code>sequence</code> and empty or default values for the rest, followed by <code>True</code>. Run it a few times to see different colors. Remove the test code (or leave it, since it only runs when the file is run directly) before moving on.</p>
+</div>
+</div>
 
 
 </section>

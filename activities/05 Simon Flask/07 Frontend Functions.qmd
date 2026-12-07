@@ -4,10 +4,23 @@ title: Frontend Functions
 
 ## Frontend Functions
 
-Now let's implement the `start_game` function. The `start_game` function should make a post request to the backend. Recall that the `start` endpoint for the backend doesn't expect a body or any data to come with it. It will return some data with a message and sequence for us to store and output. After we make the request, we will want to store the sequence in our instance variable and print the message.
+Now let's implement the four remaining methods one at a time. For each one, make sure your backend is running in a separate terminal. Remember that you can run `python backend.py` on your own machine and leave `IP_ADDR` as `127.0.0.1`.
 
+## Challenge 10: start_game
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 10: Start a new game
+
+The `start_game` function should make a post request to the backend. Recall that the `start` endpoint doesn't expect a body or any data to come with it. It will return some data with a message and sequence for us to store and output. After we make the request, we will want to store the sequence in our instance variable and print the message.
+
+**Hint:** `requests.post(url)` makes a POST request, and `response.json()` turns the response body into a dictionary.
+:::
+
+<details>
+<summary>Click to reveal a solution to start_game</summary>
 
 ```python
+# frontend.py
     def start_game(self):
         """Starts a new game."""
 
@@ -27,16 +40,41 @@ Now let's implement the `start_game` function. The `start_game` function should 
         print(message)
 ```
 
-We continue by looking at the `get_next_sequence()` function. This function will do the following:
+</details>
 
-1. construct the body expected by the backend endpoint for /next
-2. make a post request with the appropriate body
-3. store the returned sequence and print out each value in the sequence
+::: {.callout-note icon=false appearance="simple"}
+### Test it: start_game
 
-Once completed it may appear as follows:
+With the backend running, run this from the folder containing `frontend.py`:
+
+```sh
+python -c "from frontend import Simon; s = Simon(); s.start_game(); print(s.sequence)"
+```
+
+You should see `Welcome to Simon` followed by a list of two colors. If you get a `ConnectionError`, the backend isn't running or `IP_ADDR` is wrong. Does that error look familiar from Pihoot?
+:::
+
+## Challenge 11: get_next_sequence
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 11: Get the next sequence
+
+Complete `get_next_sequence()` so that it:
+
+1. constructs the body expected by the backend endpoint for `/next`
+
+2. makes a post request with the appropriate body
+
+3. stores the returned sequence and prints out each value in the sequence, pausing for a second after each one for effect
+
+**Hint:** attach a dictionary as the body of a request with `requests.post(url, json=body)`.
+:::
+
+<details>
+<summary>Click to reveal a solution to get_next_sequence</summary>
 
 ```python
-
+# frontend.py
     def get_next_sequence(self):
         """Fetch the next sequence from the API."""
         # construct the body
@@ -59,19 +97,41 @@ Once completed it may appear as follows:
             print(color)
             time.sleep(1)  # delay for effect
         print("\nYour turn!")
-    
 ```
 
-The next function we should build out is the `get_user_input()` function. This function will do the following:
+</details>
 
-1. Ensure the user_input instance variable is an empty list.
-2. Prompt the user for a color the appropriate number of times (i.e the length of the correct sequence)
+::: {.callout-note icon=false appearance="simple"}
+### Test it: get_next_sequence
+
+```sh
+python -c "from frontend import Simon; s = Simon(); s.sequence = ['red']; s.get_next_sequence()"
+```
+
+You should see `red` followed by a new color, one second apart, and then `Your turn!`.
+:::
+
+## Challenge 12: get_user_input
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 12: Get the player's answer
+
+Complete `get_user_input()` so that it:
+
+1. Ensures the `user_input` instance variable is an empty list.
+
+2. Prompts the user for a color the appropriate number of times (i.e the length of the correct sequence).
 
 When prompting, be sure to remove any excessive whitespace before and after their input along with lowercasing their input since these will be compared against lowercased words on the backend.
 
-An implementation of such a function may look as follows. 
+**Hint:** `"  Red ".strip().lower()` gives `"red"`.
+:::
+
+<details>
+<summary>Click to reveal a solution to get_user_input</summary>
 
 ```python
+# frontend.py
     def get_user_input(self):
         """Gets user input for the sequence."""
         self.user_input = []
@@ -80,12 +140,31 @@ An implementation of such a function may look as follows.
             self.user_input.append(color)
 ```
 
-The last function we need to build out is the `check_user_input()` function. This function will be responsible for building the appropriate body to send with the request to the backend, then making the request, and then returning the response data (as a dictionary) to the calling statement.
+</details>
 
-Implementation may look as follows:
+::: {.callout-note icon=false appearance="simple"}
+### Test it: get_user_input
+
+```sh
+python -c "from frontend import Simon; s = Simon(); s.sequence = ['red', 'blue']; s.get_user_input(); print(s.user_input)"
+```
+
+Type ` RED ` (with extra spaces and capitals) and then `blue`. The program should print `['red', 'blue']`.
+:::
+
+## Challenge 13: check_user_input
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 13: Check the answer
+
+Complete `check_user_input()` so that it is responsible for building the appropriate body to send with the request to the backend, then making the request, and then returning the response data (as a dictionary) to the calling statement. Look at your `/check` endpoint to see which keys the body needs.
+:::
+
+<details>
+<summary>Click to reveal a solution to check_user_input</summary>
 
 ```python
-
+# frontend.py
     def check_user_input(self):
         """Send user input to the API for validation."""
         # create the body
@@ -102,8 +181,40 @@ Implementation may look as follows:
 
         # return to the calling statement
         return response_data
-
 ```
 
+</details>
 
-At this point your frontend and backend files should be tested.
+::: {.callout-note icon=false appearance="simple"}
+### Test it: check_user_input
+
+```sh
+python -c "from frontend import Simon; s = Simon(); s.sequence = ['red']; s.user_input = ['red']; print(s.check_user_input())"
+```
+
+This should print a dictionary with `'correct': True`. Change `user_input` to `['blue']` and run it again to see `'correct': False`.
+:::
+
+## Play the Game
+
+At this point your frontend and backend files should be tested. Run the whole game:
+
+```sh
+python frontend.py
+```
+
+The sequence should grow by one color each round, and the game should end the first time you get it wrong.
+
+::: {.callout-note icon=false appearance="simple"}
+### Test it: across the network
+
+Now play with your partner's backend, just as your Pihoot clicker talked to the instructor's computer instead of your own:
+
+1. The person running the backend finds their IP address (look at the `Running on http://...` lines when `backend.py` starts) and shares it.
+
+2. The person running the frontend changes `IP_ADDR` in `frontend.py` to that address.
+
+3. Both people must be on the same network. If the frontend can't connect, first try visiting `http://thatipaddress:8000/test` in a browser. If that works, the problem is in your code. If it doesn't, make sure both RPis are on the same network (the `hostname -I` command shows each one's address). Some guest and campus networks stop devices from talking to each other.
+
+When you're finished, swap roles or share your code with each other for record keeping.
+:::

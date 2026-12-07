@@ -807,7 +807,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#back-to-clients-and-servers" id="toc-back-to-clients-and-servers" class="nav-link" data-scroll-target="#back-to-clients-and-servers">Back to Clients and Servers</a></li>
   <li><a href="#the-backend" id="toc-the-backend" class="nav-link" data-scroll-target="#the-backend">The Backend</a></li>
+  <li><a href="#the-plan" id="toc-the-plan" class="nav-link" data-scroll-target="#the-plan">The Plan</a></li>
   </ul>
 </nav>
     </div>
@@ -839,12 +841,75 @@ ul.task-list li input[type="checkbox"] {
 <p>In this programming activity, you’re going to create a Flask app that allows you to play the classic game of Simon where a sequence of colors is given to you, and then you have to repeat that sequence of colors.</p>
 <p>It is recommended that you partner up with someone else and have one person create the backend of the application and have another person create the frontend.</p>
 <p>Once each person has created their respective parts, you can share the code with each other for record keeping purposes.</p>
+<p>Whenever you see a <strong>Challenge</strong> box, there is a piece of the program for you to write. Try each one on your own first. If you get stuck, each challenge has a solution you can reveal. After most challenges there is a <strong>Test it</strong> box so you can check your work before moving on.</p>
+</section>
+<section id="back-to-clients-and-servers" class="level2">
+<h2 class="anchored" data-anchor-id="back-to-clients-and-servers">Back to Clients and Servers</h2>
+<p>If you completed the Pihoot activity, you have already built half of this program. Recall the two roles:</p>
+<ul>
+<li><p>The <strong>server</strong> starts first and waits for clients to contact it. It is found at an <strong>IP address</strong> and a <strong>port</strong>.</p></li>
+<li><p>The <strong>client</strong> starts the conversation by connecting to the server.</p></li>
+</ul>
+<p>In Pihoot, your RPi was the client and the instructor’s computer was the server. This time, the <strong>Flask app is the server (the backend)</strong> and the <strong>Python script that plays the game is the client (the frontend)</strong>. The two programs can run on the same machine, using the address <code>127.0.0.1</code> (this same computer), or on two different machines on the same network.</p>
+<p>Here’s how the two activities compare:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Pihoot</th>
+<th>Simon with Flask</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Server</td>
+<td><code>quizServer.py</code></td>
+<td>Flask app (<code>backend.py</code>)</td>
+</tr>
+<tr class="even">
+<td>Client</td>
+<td><code>client.py</code> on an RPi</td>
+<td><code>frontend.py</code></td>
+</tr>
+<tr class="odd">
+<td>Address</td>
+<td>IP address and port <code>5000</code></td>
+<td>IP address and port <code>8000</code></td>
+</tr>
+<tr class="even">
+<td>Messages</td>
+<td>One-line text commands such as <code>JOIN</code> and <code>ANSWER</code>, which you wrote the rules for</td>
+<td><em>HTTP requests</em> to <strong>endpoints</strong> such as <code>/start</code> and <code>/check</code>, with JSON data</td>
+</tr>
+<tr class="odd">
+<td>Sockets, bytes, and newlines</td>
+<td>You handled them yourself</td>
+<td>Handled for us by Flask and the <code>requests</code> library</td>
+</tr>
+</tbody>
+</table>
+<p>Pihoot used a <strong>protocol</strong> you had to follow exactly. Here, the protocol is the list of endpoints and the JSON each one expects and returns. You will see that each endpoint plays the same role as one of the Pihoot messages.</p>
 </section>
 <section id="the-backend" class="level2">
 <h2 class="anchored" data-anchor-id="the-backend">The Backend</h2>
 <p>The Flask app will serve as the backend for this program. This means we will send data from another application to the Flask app in the form of a <em>request</em>, and the Flask app will process that <em>request</em> and return some sort of <em>response</em> to the application that made the request.</p>
 <p>For the purposes of keeping this as simple as possible, our Flask app will only serve as an API for transmitting JSON formatted data. <em>JSON</em> stands for <em>JavaScript Object Notation</em> and the JSON format is considered a standard for data interchange. To read more about it, read <a href="https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf">ECMA 404: The JSON Data Interchange Syntax</a>.</p>
 <p>Since we are working in Python, its typically convenient to work with <strong>dictionaries</strong> when you need to <strong>jsonify</strong> data as the Python dictionary is fairly close in appearance to JSON formatted data. Conveniently, Flask has a function to take in a dictionary, jsonify it, and then create a formal response for us that we can then return to the application that made a request.</p>
+</section>
+<section id="the-plan" class="level2">
+<h2 class="anchored" data-anchor-id="the-plan">The Plan</h2>
+<ol type="1">
+<li><p>Set up a virtual environment and install the packages.</p></li>
+<li><p>Write <code>gamestate.py</code>, a class that represents the state of the game.</p></li>
+<li><p>Write <code>backend.py</code>, the Flask app with its endpoints.</p></li>
+<li><p>Write <code>frontend.py</code>, the client that plays the game.</p></li>
+<li><p>Play the game, ideally with the frontend and backend on different machines.</p></li>
+</ol>
 
 
 </section>

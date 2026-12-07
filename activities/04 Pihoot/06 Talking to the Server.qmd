@@ -2,27 +2,105 @@
 title: Talking to the Server
 ---
 
-## Connecting
+In this chapter you will complete the four network pieces of the template: connecting, sending, receiving, and joining.
 
-The `connect` function must create a TCP socket and connect it to `IP` and `PORT`. Look back at the example in [Clients and Servers](02 Clients and Servers.qmd). The function should then add one more line:
+## Testing Without the Instructor
+
+You don't need the real quiz server to test your code. Download [testServer.py](files/testServer.py), a tiny stand-in server that runs on your RPi.
+
+1. Open two terminals. In the first, run `python3 testServer.py`.
+
+2. In your client, set `IP = "127.0.0.1"` and `PORT = 5000`. The address `127.0.0.1` always means "this same computer".
+
+3. Run your client in the second terminal.
+
+The test server prints everything your client sends. It answers a `JOIN` with `WELCOME` and an `ANSWER` with `GOT`, and anything you type into it (then ENTER) is sent to your client, so you can play the instructor yourself. Before the real quiz, change `IP` back to the address your instructor gives you.
+
+## Challenge 3: connect
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 3: Connect to the server
+
+Complete the `connect()` function so that it:
+
+1. Creates a TCP socket called `sock`.
+
+2. Connects the socket to `IP` and `PORT`.
+
+3. Calls `sock.settimeout(0.05)`.
+
+4. Returns the socket.
+
+Look back at the example in [Clients and Servers](02 Clients and Servers.qmd). Remember that `connect` takes a single tuple.
+:::
+
+Why the timeout? Normally, `recv()` waits until data arrives, possibly forever. While it waits, nobody checks the switches! With a timeout, `recv()` waits at most 0.05 seconds and then gives up, so the program can go back to checking the switches.
+
+<details>
+<summary>Click to reveal a solution to connect</summary>
 
 ```python
-sock.settimeout(0.05)
+# client.py
+def connect():
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.connect((IP, PORT))
+    sock.settimeout(0.05)
+    return sock
 ```
 
-Normally, `recv()` waits until data arrives, possibly forever. While it waits, nobody checks the switches! With a timeout, `recv()` waits at most 0.05 seconds and then gives up, so the program can go back to checking the switches.
+</details>
 
-Finally, the function should return the socket.
+::: {.callout-note icon=false appearance="simple"}
+### Test it: connecting
 
-## Sending
+Start the test server, then run your client. The server should print `client connected`, and your client should print `connected to 127.0.0.1:5000`. If you see `ConnectionRefusedError`, the test server isn't running or the port doesn't match.
+:::
 
-The `sendMessage(sock, message)` function must send one message to the server. Remember the two rules from earlier: every message ends with `"\n"`, and sockets send bytes, not text.
+## Challenge 4: sendMessage
 
-## Receiving
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 4: Send a message
 
-The `receiveMessages(sock)` function must return a list of the complete messages that have arrived (often an empty list). Because TCP may split or combine messages, the function keeps any incomplete piece in a variable called `buffer` until the rest of it arrives:
+Complete the `sendMessage(sock, message)` function so that it sends one message to the server. Remember the two rules from earlier:
+
+- every message ends with `"\n"`, and
+
+- sockets send bytes, not text.
+
+It is also helpful to `print` each message as it is sent so you can watch the conversation in the console.
+:::
+
+<details>
+<summary>Click to reveal a solution to sendMessage</summary>
 
 ```python
+# client.py
+def sendMessage(sock, message):
+    print(f"sending: {message}")
+    sock.sendall((message + "\n").encode())
+```
+
+</details>
+
+::: {.callout-note icon=false appearance="simple"}
+### Test it: sending
+
+Temporarily add a line after `connect()` in the main section:
+
+```python
+# client.py (temporary test)
+    sendMessage(sock, "HELLO")
+```
+
+The test server should print `received: 'HELLO'`. If nothing appears, the `"\n"` is probably missing. Remove the test line when you're done.
+:::
+
+## Challenge 5: receiveMessages
+
+Because TCP may split or combine messages, `receiveMessages(sock)` keeps any incomplete piece in a global variable called `buffer` until the rest of it arrives. Here is the key idea:
+
+```python
+# client.py
 # add the new text to anything left over from last time
 buffer += data.decode()
 # split into lines; the last piece has no "\n" yet, so keep it
@@ -32,18 +110,85 @@ buffer = lines.pop()
 
 For example, if `buffer` holds `"GOT C\nRESULT COR"`, then `split` produces `["GOT C", "RESULT COR"]`. The `pop()` removes the last piece, `"RESULT COR"`, and it waits in `buffer` for the rest of its line. The complete message `"GOT C"` is returned.
 
-The function must also handle two special situations from `recv()`:
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 5: Receive messages
 
-- If nothing arrives within the 0.05 second timeout, `recv()` raises a `socket.timeout` error. Catch it and return an empty list.
+Complete the `receiveMessages(sock)` function so that it returns a list of the complete messages that have arrived (often an empty list). It should:
 
-- If `recv()` returns zero bytes (`b""`), the server has closed the connection. Raise a `ConnectionError`.
+1. Call `sock.recv(1024)` to get up to 1024 bytes.
+
+2. If nothing arrives within the 0.05 second timeout, `recv()` raises a `socket.timeout` error. Catch it and return an empty list.
+
+3. If `recv()` returns zero bytes (`b""`), the server has closed the connection. Raise a `ConnectionError`.
+
+4. Otherwise, use the code above to update `buffer` and return the complete lines.
+
+**Hint:** The function begins with `global buffer` so that it can change the variable defined at the top of the file.
+:::
 
 ::: {.callout-warning}
 Write `except socket.timeout:` and not `except sock.timeout:`. Here `sock` is your socket, and its timeout is just the number 0.05. The error belongs to the `socket` module.
 :::
 
-## Joining
+<details>
+<summary>Click to reveal a solution to receiveMessages</summary>
 
-After connecting, the program must send the `JOIN` message with your student ID and your name. Check the [protocol table](03 The Protocol.qmd) for its exact format.
+```python
+# client.py
+def receiveMessages(sock):
+    global buffer
+    try:
+        data = sock.recv(1024)
+    except socket.timeout:
+        return []
+    if data == b"":
+        raise ConnectionError("the server closed the connection")
+    buffer += data.decode()
+    lines = buffer.split("\n")
+    buffer = lines.pop()
+    return lines
+```
+
+</details>
+
+::: {.callout-note icon=false appearance="simple"}
+### Test it: receiving
+
+Temporarily add this to the main section, after `connect()`:
+
+```python
+# client.py (temporary test)
+    while True:
+        print(receiveMessages(sock))
+```
+
+You'll see a stream of `[]` lines. Now type `QUESTION 1` into the test server and press ENTER: your client should print `['QUESTION 1']`. Next, type `A` then ENTER, then `B` then ENTER, quickly, and see how the results arrive. Finally, close the test server with Ctrl+C and make sure your client stops with a `ConnectionError`. Remove the test code when you're done.
+:::
+
+## Challenge 6: Join the Quiz
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 6: Send JOIN
+
+In the main section of the template, right after the program connects, send the `JOIN` message with your student ID and your name. Check the [protocol table](03 The Protocol.qmd) for its exact format. You already wrote the function that sends messages.
+:::
+
+<details>
+<summary>Click to reveal a solution to the JOIN message</summary>
+
+```python
+# client.py
+    sendMessage(sock, "JOIN " + ID + " " + NAME)
+```
+
+</details>
 
 Until you have sent `JOIN`, the server will ignore you. Once it works, your name appears on the projector within a second, and your console shows `received: WELCOME` followed by your name.
+
+::: {.callout-note icon=false appearance="simple"}
+### Test it: joining
+
+Run your client against the test server. The server should print `received: 'JOIN 12345678 Your Name'` (with your own ID and name), reply with `WELCOME`, and nothing else should look wrong. Your client doesn't print the reply yet. You will add that in the next chapter.
+
+If the server prints `(that does not look like a JOIN or ANSWER message)`, check the spaces in your message.
+:::

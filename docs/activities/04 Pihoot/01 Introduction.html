@@ -868,6 +868,12 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>In this activity, you will implement a network-based quiz clicker using LEDs, resistors, and push-button switches. Your instructor will display a multiple-choice question on the projector. The four switches represent the possible answers (A, B, C, and D). When a switch is pressed, your RPi sends the corresponding answer to your instructor’s computer. Once the question closes, the computer sends back the result, and your program turns on the appropriate LED.</p>
 <p>Recall that the programs in the previous activities used GPIO pins to read switches and control LEDs. In this activity, we will use these same components, but we will also send and receive information over a network. That is, your RPi will act as a <strong>client</strong>, and your instructor’s computer will act as a <strong>server</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/pihoot-overview.svg" class="img-fluid figure-img"></p>
+<figcaption>A diagram of Pihoot. The instructor’s computer shows a question on the projector and sends QUESTION to your RPi. You press switch A, B, C, or D and the RPi sends ANSWER to the server. The server replies with RESULT, and the RPi lights the green LED for a correct answer or the red LED for a wrong one.</figcaption>
+</figure>
+</div>
 </section>
 <section id="what-you-will-need" class="level2">
 <h2 class="anchored" data-anchor-id="what-you-will-need">What You Will Need</h2>

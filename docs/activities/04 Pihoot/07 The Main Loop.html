@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -806,13 +841,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-main-loop" id="toc-the-main-loop" class="nav-link active" data-scroll-target="#the-main-loop">The Main Loop</a>
-  <ul class="collapse">
-  <li><a href="#step-1-handle-messages" id="toc-step-1-handle-messages" class="nav-link" data-scroll-target="#step-1-handle-messages">Step 1: Handle Messages</a></li>
-  <li><a href="#step-2-check-the-switches" id="toc-step-2-check-the-switches" class="nav-link" data-scroll-target="#step-2-check-the-switches">Step 2: Check the Switches</a></li>
-  </ul></li>
+  <li><a href="#the-main-loop" id="toc-the-main-loop" class="nav-link active" data-scroll-target="#the-main-loop">The Main Loop</a></li>
+  <li><a href="#challenge-7-handle-messages" id="toc-challenge-7-handle-messages" class="nav-link" data-scroll-target="#challenge-7-handle-messages">Challenge 7: Handle Messages</a></li>
+  <li><a href="#challenge-8-check-the-switches" id="toc-challenge-8-check-the-switches" class="nav-link" data-scroll-target="#challenge-8-check-the-switches">Challenge 8: Check the Switches</a></li>
   <li><a href="#cleaning-up" id="toc-cleaning-up" class="nav-link" data-scroll-target="#cleaning-up">Cleaning Up</a></li>
-  <li><a href="#testing" id="toc-testing" class="nav-link" data-scroll-target="#testing">Testing</a></li>
+  <li><a href="#testing-with-the-real-server" id="toc-testing-with-the-real-server" class="nav-link" data-scroll-target="#testing-with-the-real-server">Testing with the Real Server</a></li>
   </ul>
 </nav>
     </div>
@@ -842,27 +875,117 @@ ul.task-list li input[type="checkbox"] {
 <section id="the-main-loop" class="level2">
 <h2 class="anchored" data-anchor-id="the-main-loop">The Main Loop</h2>
 <p>After joining, the program repeats two steps forever. The variable <code>canAnswer</code> keeps track of where things stand: it is <code>True</code> only while a question is open and you have not yet answered.</p>
-<section id="step-1-handle-messages" class="level3">
-<h3 class="anchored" data-anchor-id="step-1-handle-messages">Step 1: Handle Messages</h3>
-<p>Handle every message from the server. Each message is split into words, so <code>"RESULT CORRECT 1850".split()</code> gives <code>["RESULT", "CORRECT", "1850"]</code>, and <code>parts[0]</code> is the command.</p>
+</section>
+<section id="challenge-7-handle-messages" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-7-handle-messages">Challenge 7: Handle Messages</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 7: React to the server
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In the first step of the loop, handle every message from the server (the list returned by <code>receiveMessages(sock)</code>). Print each message so you can see it in the console.</p>
+<p>Each message is split into words, so <code>"RESULT CORRECT 1850".split()</code> gives <code>["RESULT", "CORRECT", "1850"]</code>, and <code>parts[0]</code> is the command. Skip any message that is empty.</p>
 <ul>
 <li><p>On <code>QUESTION</code>, allow an answer (<code>canAnswer = True</code>) and clear the result LEDs.</p></li>
 <li><p>On <code>RESULT</code>, stop allowing answers and show the result (<code>parts[1]</code>).</p></li>
 </ul>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to handling messages
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># client.py</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> message <span class="kw">in</span> receiveMessages(sock):</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                <span class="bu">print</span>(<span class="ss">f"received: </span><span class="sc">{</span>message<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                parts <span class="op">=</span> message.split()</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="bu">len</span>(parts) <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">continue</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> parts[<span class="dv">0</span>] <span class="op">==</span> <span class="st">"QUESTION"</span>:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                    canAnswer <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                    showResult(<span class="st">""</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>                <span class="cf">elif</span> parts[<span class="dv">0</span>] <span class="op">==</span> <span class="st">"RESULT"</span>:</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>                    canAnswer <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>                    showResult(parts[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: messages
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run your client against the test server. Your client should print <code>received: WELCOME ...</code> right after joining. Now type these into the test server one at a time:</p>
+<ol type="1">
+<li><p><code>RESULT CORRECT 850</code>: the green LED should light.</p></li>
+<li><p><code>RESULT WRONG 0</code>: the red LED should light.</p></li>
+<li><p><code>QUESTION 1</code>: both LEDs should turn off.</p></li>
+</ol>
+<p>Your client should print every message it receives.</p>
+</div>
+</div>
 </section>
-<section id="step-2-check-the-switches" class="level3">
-<h3 class="anchored" data-anchor-id="step-2-check-the-switches">Step 2: Check the Switches</h3>
-<p>Check each of the four switches. The loop <code>for choice in choices</code> reads each switch pin. When one reads HIGH, <code>choices.index(choice)</code> finds its position <code>i</code>, so <code>answers[i]</code> is its letter.</p>
-<p>Inside that <code>if</code>, add your code: if an answer is allowed, send the <code>ANSWER</code> message for <code>answers[i]</code>, then stop allowing answers. A press when no question is open, or a second press after answering, still prints the selection but sends nothing.</p>
-</section>
+<section id="challenge-8-check-the-switches" class="level2">
+<h2 class="anchored" data-anchor-id="challenge-8-check-the-switches">Challenge 8: Check the Switches</h2>
+<div class="callout callout-style-simple callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Challenge 8: Send an answer
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In the second step of the loop, check each of the four switches. The loop <code>for choice in choices</code> reads each switch pin with <code>GPIO.input(choice)</code>. When one reads HIGH, <code>choices.index(choice)</code> finds its position <code>i</code>, so <code>answers[i]</code> is its letter.</p>
+<p>Inside that <code>if</code>, add your code: if an answer is allowed, send the <code>ANSWER</code> message for <code>answers[i]</code>, then stop allowing answers. A press when no question is open, or a second press after answering, should still print the selection but send nothing.</p>
+</div>
+</div>
+<details>
+<summary>
+Click to reveal a solution to checking the switches
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># client.py</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> choice <span class="kw">in</span> choices:</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> GPIO.<span class="bu">input</span>(choice) <span class="op">==</span> GPIO.HIGH:</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                    i <span class="op">=</span> choices.index(choice)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                    <span class="bu">print</span>(<span class="ss">f"selection: </span><span class="sc">{</span>choice<span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span>answers[i]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">if</span> canAnswer:</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                        sendMessage(sock, <span class="st">"ANSWER "</span> <span class="op">+</span> answers[i])</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                        canAnswer <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                    sleep(<span class="dv">1</span>)  <span class="co"># delay the input from being spam detected</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Test it: answering
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>With your client still running against the test server, press a switch <em>before</em> typing anything. The client should print <code>selection: ...</code> but the server should receive nothing. Now type <code>QUESTION 1</code> into the server and press switch C. The server should print <code>received: 'ANSWER C'</code> and reply <code>GOT C</code>. Press another switch: the client prints the selection, but nothing more is sent. Type <code>QUESTION 2</code> and you can answer again.</p>
+</div>
+</div>
 </section>
 <section id="cleaning-up" class="level2">
 <h2 class="anchored" data-anchor-id="cleaning-up">Cleaning Up</h2>
 <p>The whole loop is wrapped in a <code>try</code> block. Pressing Ctrl+C or losing the connection ends the program, and the <code>finally</code> part always resets the GPIO pins and closes the socket.</p>
 </section>
-<section id="testing" class="level2">
-<h2 class="anchored" data-anchor-id="testing">Testing</h2>
-<p>When your program is running, every message sent and received is printed to the console. Watch these as you play: they are the conversation between your RPi and the server. When your instructor opens the first question, every RPi in the room prints <code>received: QUESTION 1</code> at the same moment. That’s the network at work!</p>
+<section id="testing-with-the-real-server" class="level2">
+<h2 class="anchored" data-anchor-id="testing-with-the-real-server">Testing with the Real Server</h2>
+<p>Once everything works with the test server, change <code>IP</code> and <code>PORT</code> to the values your instructor gives you and try it for real. When your program is running, every message sent and received is printed to the console. Watch these as you play: they are the conversation between your RPi and the server. When your instructor opens the first question, every RPi in the room prints <code>received: QUESTION 1</code> at the same moment. That’s the network at work!</p>
 <p>The console output is your best tool. Every message your program sends or receives is printed, so you can see exactly where the conversation breaks down. If something goes wrong, the error message usually points straight at the problem:</p>
 <table class="caption-top table">
 <colgroup>

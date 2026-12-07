@@ -8,6 +8,8 @@ In this activity, you will implement a network-based quiz clicker using LEDs, re
 
 Recall that the programs in the previous activities used GPIO pins to read switches and control LEDs. In this activity, we will use these same components, but we will also send and receive information over a network. That is, your RPi will act as a **client**, and your instructor's computer will act as a **server**.
 
+![A diagram of Pihoot. The instructor's computer shows a question on the projector and sends QUESTION to your RPi. You press switch A, B, C, or D and the RPi sends ANSWER to the server. The server replies with RESULT, and the RPi lights the green LED for a correct answer or the red LED for a wrong one.](images/pihoot-overview.svg){fig-align="center"}
+
 ## What You Will Need
 
 - Raspberry Pi with power adapter

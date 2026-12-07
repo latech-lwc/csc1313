@@ -6,23 +6,33 @@ title: Game State
 
 First, let's create a file called `gamestate.py`. This file will contain a single class that will represent the state of the game at any given moment. Since we are not using a database in this lesson, the state of the game will be passed back and forth to/from the frontend.
 
-In `gamestate.py`, create the a class called GameState and the constructor.
+In Pihoot, the server remembered everything about you (your name, your score, whether you had answered). Our Flask app won't remember anything between requests. Instead, the client sends the game state along with every request and the backend sends the updated state back. A `GameState` object is how we organize that data.
+
+## Challenge 1: The Constructor
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 1: Create the GameState class
+
+In `gamestate.py`, create a class called `GameState` with a constructor.
 
 The constructor won't take in any arguments, but it will be used to initialize 4 instance variables:
 
-    1. `sequence` - a representation of the correct sequence of colors. `sequence` should be initialized as an empty list.
+1. `sequence` - a representation of the correct sequence of colors. `sequence` should be initialized as an empty list.
 
-    2. `user_input` - a representation of the input provided by a user (from the frontend). `user_input` should be initialized as an empty list.
+2. `user_input` - a representation of the input provided by a user (from the frontend). `user_input` should be initialized as an empty list.
 
-    3. `message` - a message that can accompany the responses to the requests from the frontend. `message` should be initilized as an empty string.
+3. `message` - a message that can accompany the responses to the requests from the frontend. `message` should be initialized as an empty string.
 
-    4. `correct` - a boolean that will indicate if the user was correct or not when they request that their input is checked. This should be initialized to false.
+4. `correct` - a boolean that will indicate if the user was correct or not when they request that their input is checked. This should be initialized to `False`.
 
-After creating the constructor, add a class variable as a list that holds the 4 possible colors in the game: red, blue, green and yellow.
+After creating the constructor, add a class variable named `COLORS` as a list that holds the 4 possible colors in the game: red, blue, green and yellow.
+:::
 
-Once complete, it may look something like this.
+<details>
+<summary>Click to reveal a solution to the constructor</summary>
 
 ```python
+# gamestate.py
 class GameState:
     """A class to represent the current state of the game"""
     
@@ -35,13 +45,23 @@ class GameState:
         self.correct = False    # an indicator for if the user_input matched the sequence
 ```
 
+</details>
+
+## Challenge 2: to_dictionary
+
 Now, let's create a function that can be used to turn the game state into something that can more easily be used when handling the transmission of the data to the front end. That is, we want to convert the game state into a dictionary that we can later plug into the Flask `jsonify` function.
 
-Let's name the function `to_dictionary` to be clear about what it does. Additionally, this function should simply take each instance variable, place it in a dictionary where the key matches the name of the variable, and then return the dictionary.
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 2: Turn the game state into a dictionary
 
-Once complete, your `to_dictionary` function may look like the following:
+Add a method named `to_dictionary` to `GameState`. It should take each instance variable, place it in a dictionary where the key matches the name of the variable, and then return the dictionary.
+:::
+
+<details>
+<summary>Click to reveal a solution to to_dictionary</summary>
 
 ```python
+# gamestate.py
     # other portions of the GameState class not shown
 
     def to_dictionary(self):
@@ -57,15 +77,33 @@ Once complete, your `to_dictionary` function may look like the following:
         }
     
         return data
-
 ```
 
-It would also be convenient to have a function that takes in a dictionary and converts it into a GameState object for use to use in our code. Let's create a function called `from_dictionary` that will do just that. Since this function isn't going to be operating on an instance of GameState being passed into it, but instead create an instance and return it, we will make it a *static method*. In python, a **static method** is a method that belongs to a class that doesn't implicitly take in a reference to the object it is called on, that is we don't use `self` as an argument. We can use the `@staticmethod` decorator to make a method a staticmethod.
+</details>
 
-A completed version of the `from_dictionary` method may be as follows:
+## Challenge 3: from_dictionary
 
+It would also be convenient to have a function that takes in a dictionary and converts it into a `GameState` object for us to use in our code. Since this function isn't going to be operating on an instance of `GameState` being passed into it, but instead creates an instance and returns it, we will make it a *static method*. In python, a **static method** is a method that belongs to a class that doesn't implicitly take in a reference to the object it is called on, that is we don't use `self` as an argument. We can use the `@staticmethod` decorator to make a method a staticmethod.
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 3: Turn a dictionary into a game state
+
+Add a static method named `from_dictionary(dict_)` that:
+
+1. Creates a `GameState` object.
+
+2. Sets its `sequence` and `user_input` from the dictionary, using an empty list if a key is missing.
+
+3. Returns the object.
+
+**Hint:** `dict_.get("sequence", [])` returns the value for `"sequence"`, or `[]` if there is no such key.
+:::
+
+<details>
+<summary>Click to reveal a solution to from_dictionary</summary>
 
 ```python
+# gamestate.py
     # other portions of the GameState class not shown
 
     @staticmethod 
@@ -82,18 +120,51 @@ A completed version of the `from_dictionary` method may be as follows:
         
         # return the newly created object
         return game_state
-
-
 ```
 
-One final function for our GameState class is a function that appends a new color to the `sequence` instance variable. It should choose a color randomly from the list of colors provided as a class variable.
+</details>
+
+## Challenge 4: add_color
+
+::: {.callout-tip icon=false appearance="simple"}
+### Challenge 4: Grow the sequence
+
+Add a method named `add_color` that appends a new color to the `sequence` instance variable. It should choose a color randomly from the list of colors provided as a class variable.
+
+**Hint:** The `random` library has a function named `choice` that picks a random item from a list. You will need to import it at the top of the file.
+:::
+
+<details>
+<summary>Click to reveal a solution to add_color</summary>
 
 ```python
+# gamestate.py
     # other portions of the GameState class not shown
 
     def add_color(self):
         self.sequence.append(choice(GameState.COLORS))  # don't forget to import choice from the random library
-
 ```
 
 Note that the above function as written will require that you add the `from random import choice` import to the top of the `gamestate.py` file.
+
+</details>
+
+::: {.callout-note icon=false appearance="simple"}
+### Test it: the GameState class
+
+Before building the server, make sure the class works on its own. Add this to the bottom of `gamestate.py`:
+
+```python
+# gamestate.py (temporary test)
+if __name__ == "__main__":
+    state = GameState()
+    state.add_color()
+    state.add_color()
+    print(state.to_dictionary())
+
+    copy = GameState.from_dictionary(state.to_dictionary())
+    print(copy.sequence == state.sequence)
+```
+
+Run it with `python gamestate.py`. You should see a dictionary with two random colors in `sequence` and empty or default values for the rest, followed by `True`. Run it a few times to see different colors. Remove the test code (or leave it, since it only runs when the file is run directly) before moving on.
+:::

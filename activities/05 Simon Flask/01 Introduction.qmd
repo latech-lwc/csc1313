@@ -10,11 +10,46 @@ It is recommended that you partner up with someone else and have one person crea
 
 Once each person has created their respective parts, you can share the code with each other for record keeping purposes.
 
+Whenever you see a **Challenge** box, there is a piece of the program for you to write. Try each one on your own first. If you get stuck, each challenge has a solution you can reveal. After most challenges there is a **Test it** box so you can check your work before moving on.
+
+## Back to Clients and Servers
+
+If you completed the Pihoot activity, you have already built half of this program. Recall the two roles:
+
+- The **server** starts first and waits for clients to contact it. It is found at an **IP address** and a **port**.
+
+- The **client** starts the conversation by connecting to the server.
+
+In Pihoot, your RPi was the client and the instructor's computer was the server. This time, the **Flask app is the server (the backend)** and the **Python script that plays the game is the client (the frontend)**. The two programs can run on the same machine, using the address `127.0.0.1` (this same computer), or on two different machines on the same network.
+
+Here's how the two activities compare:
+
+| | Pihoot | Simon with Flask |
+|---|---|---|
+| Server | `quizServer.py` | Flask app (`backend.py`) |
+| Client | `client.py` on an RPi | `frontend.py` |
+| Address | IP address and port `5000` | IP address and port `8000` |
+| Messages | One-line text commands such as `JOIN` and `ANSWER`, which you wrote the rules for | *HTTP requests* to **endpoints** such as `/start` and `/check`, with JSON data |
+| Sockets, bytes, and newlines | You handled them yourself | Handled for us by Flask and the `requests` library |
+
+Pihoot used a **protocol** you had to follow exactly. Here, the protocol is the list of endpoints and the JSON each one expects and returns. You will see that each endpoint plays the same role as one of the Pihoot messages.
 
 ## The Backend
 
 The Flask app will serve as the backend for this program. This means we will send data from another application to the Flask app in the form of a *request*, and the Flask app will process that *request* and return some sort of *response* to the application that made the request.
 
-For the purposes of keeping this as simple as possible, our Flask app will only serve as an API for transmitting JSON formatted data. *JSON* stands for *JavaScript Object Notation* and the JSON format is considered a standard for data interchange. To read more about it, read [ECMA 404: The JSON Data Interchange Syntax](https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf). 
+For the purposes of keeping this as simple as possible, our Flask app will only serve as an API for transmitting JSON formatted data. *JSON* stands for *JavaScript Object Notation* and the JSON format is considered a standard for data interchange. To read more about it, read [ECMA 404: The JSON Data Interchange Syntax](https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf).
 
 Since we are working in Python, its typically convenient to work with **dictionaries** when you need to **jsonify** data as the Python dictionary is fairly close in appearance to JSON formatted data. Conveniently, Flask has a function to take in a dictionary, jsonify it, and then create a formal response for us that we can then return to the application that made a request.
+
+## The Plan
+
+1. Set up a virtual environment and install the packages.
+
+2. Write `gamestate.py`, a class that represents the state of the game.
+
+3. Write `backend.py`, the Flask app with its endpoints.
+
+4. Write `frontend.py`, the client that plays the game.
+
+5. Play the game, ideally with the frontend and backend on different machines.
