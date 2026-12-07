@@ -14,7 +14,7 @@ import time
 class Simon():
     
     IP_ADDR = "127.0.0.1"    # Replace with the ip address of the machine running the backend
-    API_URL = "http://{IP_ADDR}:8000" 
+    API_URL = f"http://{IP_ADDR}:8000" 
 
     def __init__(self):
         self.message = ""

@@ -23,7 +23,7 @@ def start():
     new_game.add_color()
     
     # return the response
-    response = jsonify(new_game.to_dict())
+    response = jsonify(new_game.to_dictionary())
     
     return response
 ```
@@ -50,12 +50,12 @@ def next():
     """
 
     # create a GameState object from the request data
-    game_state = GameState.from_dict(request.json) # request.json represents the body of the POST request
+    game_state = GameState.from_dictionary(request.json) # request.json represents the body of the POST request
     game_state.add_color() 
     game_state.message = "Added a color."
     
     # create the response 
-    response = jsonify(game_state.to_dict())
+    response = jsonify(game_state.to_dictionary())
     
     return response
 ```
@@ -80,15 +80,15 @@ def check():
         "user_input": list[str]
     }
     """
-    game_state = GameState.from_dict(request.json)
+    game_state = GameState.from_dictionary(request.json)
     if game_state.user_input == game_state.sequence:
         game_state.message = "Congrats! The sequence matches"
         game_state.correct = True
-        return jsonify(game_state.to_dict())
+        return jsonify(game_state.to_dictionary())
     else:
         game_state.message = "The sequence did not match."
         game_state.correct = False
-        return jsonify(game_state.to_dict())
+        return jsonify(game_state.to_dictionary())
 
 ```
 

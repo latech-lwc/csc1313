@@ -74,7 +74,7 @@ if __name__ == "__main__":
     # 0.0.0.0 exposes the app to our local network (campus if you're on campus)
     # and 8000 is the port
     # visiting youripaddress:8000/test will trigger the test() function
-    app.run(debug=True, host="0.0.0.0", port="8000")
+    app.run(debug=True, host="0.0.0.0", port=8000)
 ```
 
 Let's go over the `app.run()` function. The `host` option let's us specify where we want to host the application. By default, this option is set to 127.0.0.1. This address, 127.0.0.1, represents the machine you're working on and can only be accessed from your machine. That is to say, if someone else visits 127.0.0.1 from their machine, it accesses their machine, not your machine.

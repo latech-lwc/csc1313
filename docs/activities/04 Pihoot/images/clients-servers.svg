@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Clients connecting to a server</title>
+  <desc id="d">Three Raspberry Pi clients each connect to the instructor's computer at IP address 192.168.1.100. The quiz program listens on port 5000; other programs listen on other ports.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f6fd1"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" rx="12" fill="#ffffff"/>
+
+  <!-- clients -->
+  <g stroke="#1f6fd1" stroke-width="2" fill="#e8f1fc">
+    <rect x="30" y="50"  width="190" height="70" rx="8"/>
+    <rect x="30" y="170" width="190" height="70" rx="8"/>
+    <rect x="30" y="290" width="190" height="70" rx="8"/>
+  </g>
+  <g fill="#111" text-anchor="middle" font-size="17" font-weight="bold">
+    <text x="125" y="82">Your RPi</text>
+    <text x="125" y="202">Classmate's RPi</text>
+    <text x="125" y="322">Classmate's RPi</text>
+  </g>
+  <g fill="#555" text-anchor="middle" font-size="14">
+    <text x="125" y="104">client</text>
+    <text x="125" y="224">client</text>
+    <text x="125" y="344">client</text>
+  </g>
+
+  <!-- connections -->
+  <g stroke="#1f6fd1" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M220,85  L505,180"/>
+    <path d="M220,205 L505,205"/>
+    <path d="M220,325 L505,230"/>
+  </g>
+  <text x="330" y="150" fill="#1f6fd1" font-size="14" font-style="italic" transform="rotate(16 330 150)">connect()</text>
+
+  <!-- server -->
+  <rect x="510" y="30" width="260" height="360" rx="10" fill="#f5f5f5" stroke="#666" stroke-width="2"/>
+  <text x="640" y="62" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">Instructor's computer</text>
+  <text x="640" y="82" text-anchor="middle" font-size="14" fill="#555">server</text>
+
+  <rect x="530" y="98" width="220" height="44" rx="6" fill="#fff" stroke="#999"/>
+  <text x="640" y="117" text-anchor="middle" font-size="12" fill="#555">IP address (the building)</text>
+  <text x="640" y="135" text-anchor="middle" font-size="16" font-family="Courier, monospace" font-weight="bold" fill="#111">192.168.1.100</text>
+
+  <text x="530" y="170" font-size="12" fill="#555">Ports (the apartments)</text>
+
+  <rect x="530" y="180" width="220" height="50" rx="6" fill="#e8f1fc" stroke="#1f6fd1" stroke-width="2"/>
+  <text x="545" y="202" font-size="15" font-family="Courier, monospace" font-weight="bold" fill="#111">5000</text>
+  <text x="545" y="220" font-size="13" fill="#111">Pihoot quiz program</text>
+
+  <rect x="530" y="244" width="220" height="40" rx="6" fill="#fff" stroke="#999"/>
+  <text x="545" y="269" font-size="14" fill="#555"><tspan font-family="Courier, monospace">8080</tspan>  another program</text>
+
+  <rect x="530" y="298" width="220" height="40" rx="6" fill="#fff" stroke="#999"/>
+  <text x="545" y="323" font-size="14" fill="#555"><tspan font-family="Courier, monospace">22</tspan>  another program</text>
+
+  <text x="640" y="368" text-anchor="middle" font-size="12" font-style="italic" fill="#555">waits for clients to connect</text>
+</svg>
