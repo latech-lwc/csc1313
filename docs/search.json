@@ -327,7 +327,7 @@
     "href": "activities/04 Pihoot/index.html#instructor-files",
     "title": "Pihoot",
     "section": "Instructor Files",
-    "text": "Instructor Files\nThe following files are used to run the activity. Students need only the template.\n\nclient-TEMPLATE.py - the starting point for students\nclient.py - a completed client\nquizServer.py - the quiz server that runs on the instructor’s computer\nquestions.txt - an example question file\nroster_example.csv - an example class roster\ntestBots.py - connects fake students to the server for testing\n\nRun the server with python3 quizServer.py. To only allow students who appear on a class roster to join, use python3 quizServer.py --roster roster.csv.",
+    "text": "Instructor Files\nThe following files are used to run the activity. Students need only the template.\n\nclient-TEMPLATE.py - the starting point for students\nquizServer.py - the quiz server that runs on the instructor’s computer\nquestions.txt - an example question file\nroster_example.csv - an example class roster\ntestBots.py - connects fake students to the server for testing\n\nRun the server with python3 quizServer.py. To only allow students who appear on a class roster to join, use python3 quizServer.py --roster roster.csv.",
     "crumbs": [
       "Activities",
       "Pihoot"

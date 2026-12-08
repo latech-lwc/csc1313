@@ -23,7 +23,6 @@ title: Pihoot
 The following files are used to run the activity. Students need only the template.
 
 - [client-TEMPLATE.py](files/client-TEMPLATE.py) - the starting point for students
-- [client.py](files/client.py) - a completed client
 - [quizServer.py](files/quizServer.py) - the quiz server that runs on the instructor's computer
 - [questions.txt](files/questions.txt) - an example question file
 - [roster_example.csv](files/roster_example.csv) - an example class roster
